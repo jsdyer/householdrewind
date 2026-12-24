@@ -210,3 +210,5 @@ h1{word-spacing:.07em}
  #ticks{margin-top:6px}
 }
 @media(max-width:370px){[data-coolcode-commitments]{font-size:14px}}
+
+#modes{flex-wrap:wrap} #modes a{color:var(--mint);padding:.4rem;text-underline-offset:.2rem}

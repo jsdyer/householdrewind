@@ -6,7 +6,16 @@ By Jeffrey Dyer
 
 <!-- coolcode:guide -->
 Move the living room from 1997 to 1999. In 1997, 24.5% of Canadian households reported two or more VCRs and 17.4% used the internet at home. By 1999 those figures were 28.1% and 33.4%. Select a bar for the chart, original survey records and CSV.
+Play Tapes vs. games. Among Canadian 13-year-old boys in 1998, 14% reported at least ten hours a week of computer games and 3% reported that much time watching VCR movies.
 <!-- /coolcode:guide -->
+
+## Tapes vs. games
+
+[Try the survey game](https://coolcode.ca/householdrewind/tapes-vs-games/). This separate series uses [Statistics Canada 13-10-0193-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310019301). Each share is the percentage of students in one area, year, age and sex group reporting a weekly time band. A student could do both activities. The question compares two percentages in the same band. The display shows all six bands with the original CSV row and vector for each selection. Quiz points count the first guess per selection in this tab.
+
+All 4,464 records are retained. In 1998 many VCR series are six zeros despite the metadata identifying them as unavailable. Such series and absent combinations appear as unavailable. Individual zero observations in a populated distribution stay zero. Totals beyond 97–103% are shown with a warning and skipped for scoring because six nearest-integer percentages could round by up to three points. For example, the six games bands for 15-year-old males in Wales in 1990 total 156%. The game never rescales a distribution.
+
+The [original ZIP](https://www150.statcan.gc.ca/n1/tbl/csv/13100193-eng.zip) is fixed under archive/2026-12-24/. Run `python scripts/import_survey.py` to regenerate web/tapes-vs-games/survey.json offline. Preserve the earlier capture and review the digest, activity notes, row flags and percentages before using any revision. This release needs no scheduled refresh. After the usual checks and build run `python tests/check_expansion.py`. The existing Pages workflow publishes the subpage.
 
 The living room changes with the era. Its furnishings are illustrative. Each bar uses a published household estimate. Open the explorer to search by item, place, survey year or vector. Select an area for B to compare the same item across places. The six quiz answers use published percentages. Small gaps may reflect sampling variation. Play, searches and calculations run in this tab. No account is needed. Copied links include the selected view and survey choices. The shared CoolCode counter receives the tool ID.
 

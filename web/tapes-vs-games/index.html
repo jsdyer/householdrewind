@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Compare 1990s teen screen time in Canada and abroad · Household Rewind</title>
+<meta name="description" content="Was it a movie night or a high-score weekend? Guess which activity more students reported for a given time band.">
+<link rel="canonical" href="https://coolcode.ca/householdrewind/tapes-vs-games/">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body data-tool-id="householdrewind">
+<header><a href="../">← Household Rewind</a><a href="https://coolcode.ca/">CoolCode.ca</a></header>
+<main>
+<div class="eyebrow">Statistics Canada · 13-10-0193-01 · <span id="edition">1990 · 1994 · 1998</span></div>
+<h1>Tapes vs. games</h1>
+<p class="lead">Was it a movie night or a high-score weekend? Guess which activity more students reported for a given time band.</p>
+<small data-coolcode-commitments>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small>
+<noscript>Turn on JavaScript to use the controls. The source files are linked below.</noscript>
+<p id="error" role="alert"></p>
+<div class="controls">
+<label>Survey area<select id="geo"></select></label>
+<label>Year<select id="year"></select></label>
+<label>Age group<select id="age"></select></label>
+<label>Sex as recorded<select id="sex"></select></label>
+<label>Hours per week<select id="band"></select></label>
+</div>
+<section class="tv" aria-label="Choose a side">
+<div class="flex"><span id="group"></span><span id="score">Score 0 / 0</span></div>
+<h2 id="prompt"></h2>
+<div id="pick">
+<button id="vcr">
+<svg aria-hidden="true" viewBox="0 0 100 64"><rect x="2" y="6" width="96" height="55" rx="5" fill="#262542"/><rect x="5" y="10" width="90" height="7" rx="2" fill="#674890"/><rect x="9" y="23" width="82" height="28" rx="5" fill="#fff4d6"/><path stroke="#262542" stroke-width="13" d="M13 37h74"/><path fill="#674890" d="M36 23h28v28H36z"/><circle cx="23" cy="37" r="9" fill="#f3845c"/><circle cx="77" cy="37" r="9" fill="#f3845c"/><path stroke="#fff" stroke-width="3" d="M23 30v14m-7-7h14m47-7v14m-7-7h14"/></svg>
+VCR movies</button>
+<button id="tie">Tie</button>
+<button id="games">
+<svg aria-hidden="true" viewBox="0 0 100 64"><path d="M51 0v15" stroke-width="4" stroke="#262542"/><path d="M27 12h46c24-3 36 52 12 49L65 46H35L15 61C-9 64 3 9 27 12" fill="#262542"/><path d="M16 32h21m-10-10v20" stroke="#94f6be" stroke-width="8"/><circle cx="68" cy="36" r="6" fill="#ffae65"/><circle cx="81" cy="26" r="6" fill="#ff7868"/><path d="M44 33h12" stroke="#8c83bb" stroke-width="4"/></svg>
+Computer games</button>
+</div>
+<div id="result" role="status"></div>
+<div class="flex"><button id="next">Another question ↻</button><button id="unveil">See all hours</button></div>
+</section>
+<section id="distribution" hidden>
+<h2>How the week stacked up</h2>
+<p id="caption"></p>
+<div class="row labels"><b>VCR movies</b><span>Hours a week</span><b>Games</b></div>
+<div id="bars"></div>
+<p><small>Each full cassette or controller equals five percentage points. Select a row to see its exact figures and CSV references.</small></p>
+</section>
+<section class="notes"><h2>Read the original</h2>
+<p id="evidence">Look up Canada, 1998, Males, 13 years and 10 hours or more in 13100193.csv to compare Watch VCR movies with Play computer games.</p>
+<p>Students reported their own time. They could do both activities. Compare the percentages within each time band. A larger share in one band does not establish more total hours. The questionnaire uses the sex and geography labels shown here.</p>
+<p>Each activity has six percentage bands. Rounding can affect totals. Missing and all-zero distributions are shown as unavailable. See the table’s activity notes for 1998. We exclude groups with missing data or totals outside 97–103% from the game. Unusual published values stay visible for inspection.</p>
+<p>Captured December 24, 2026. The link includes the chosen group and band. Guesses stay in the tab.</p>
+<a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310019301">Statistics Canada · 13-10-0193-01</a> · <a id="download" href="https://www150.statcan.gc.ca/n1/tbl/csv/13100193-eng.zip">Original file</a> · <a href="https://github.com/jsdyer/householdrewind#readme">Method &amp; source code</a>
+</section>
+</main>
+<footer><a href="../">← Rewind household technology</a><span>By Jeffrey Dyer · <a href="https://coolcode.ca/report/?tool=householdrewind">Report an issue</a></span></footer>
+</body></html>

@@ -1,4 +1,5 @@
 """Exercise all three modes with the application deployed under its public slug."""
+import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -79,7 +80,7 @@ def main():
         Thread(target=server.serve_forever,daemon=True).start()
         try:
             with sync_playwright()as pw:
-                b=pw.chromium.launch()
+                b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
                 for width in [320,1280]:
                     page=b.new_page(viewport={'width':width,'height':860})
                     errors=[]

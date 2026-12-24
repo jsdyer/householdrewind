@@ -1,7 +1,7 @@
 {
   "id": "householdrewind",
   "title": "Household Rewind",
-  "description": "Step into Canadian living rooms from 1997 to 2023, play a household technology quiz and compare survey estimates by place and year.",
+  "description": "Revisit Canadian household technology since 1997 and guess how much time teens spent on VCR movies and computer games in the 1990s.",
   "category": "explorers",
   "tags": [
     "Statistics Canada",
@@ -13,7 +13,10 @@
     "DVD",
     "housing",
     "Survey of Household Spending",
-    "quiz"
+    "quiz",
+    "VCR movies",
+    "computer games",
+    "teen screen time"
   ],
   "icon": "cassette-tape",
   "url": "/householdrewind/",
@@ -22,6 +25,6 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Statistics Canada’s Survey of Household Spending covers household equipment in 1997–2009 and dwelling and equipment estimates in 2010–2023. The two survey designs are shown separately."
+    "detail": "Statistics Canada’s equipment surveys span 1997–2009 and 2010–2023. The separate international student survey covers 1990, 1994 and 1998."
   }
 }

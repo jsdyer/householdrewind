@@ -1,0 +1,24 @@
+{
+  "tables": ["11100216", "11100228"],
+  "initialYear": 1997,
+  "editions": {
+    "11100216": {
+      "short": {"17":"Cell phone","18":"CD player","19":"Cable TV","20":"VCR","22":"Two or more VCRs","23":"Home computer","24":"Internet use at home","25":"Colour TV","27":"Two colour TVs","28":"Three or more colour TVs","43":"DVD player","44":"CD writer","45":"DVD writer"},
+      "pair":[22,24],
+      "sets":[[1997,22,24,23,17,18,20],[2001,20,43,24,23,17,18]]
+    },
+    "11100228": {
+      "short":{"28":"Cell phone","32":"Cable TV","33":"Satellite TV","34":"CD player","35":"DVD player","38":"Home computer","39":"Internet use at home","40":"Dial-up to computer","41":"High-speed phone line","42":"Cable to computer","43":"Wireless internet","59":"Landline service","60":"TV by phone line or IPTV","62":"Fibre to computer","63":"Cell phone, no landline","64":"Fibre TV"},
+      "pair":[28,39],
+      "sets":[[2010,35,34,28,39,38,40],[2014,28,59,39,38,40,32],[2021,28,59,39,62,40,32],[2023,28,59,39,62,40,63]]
+    }
+  },
+  "quiz": [
+    [1997,17,22,"About one in four households had at least two VCRs."],
+    [2002,24,43,"Dial-up and broadband both counted as using the internet from home."],
+    [2005,43,20,"The same household could have owned both formats."],
+    [2012,34,38,"Many computers could also play CDs. The survey reports the two items separately."],
+    [2019,59,32,"A tenth of a point separates these estimates. Sampling uncertainty could easily outweigh such a small gap."],
+    [2023,40,33,"The phone-line figure here means a regular telephone connection to a computer."]
+  ]
+}

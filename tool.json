@@ -1,16 +1,27 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "householdrewind",
+  "title": "Household Rewind",
+  "description": "Step into Canadian living rooms from 1997 to 2023, play a household technology quiz and compare survey estimates by place and year.",
+  "category": "explorers",
+  "tags": [
+    "Statistics Canada",
+    "household equipment",
+    "VCR",
+    "internet",
+    "nostalgia",
+    "technology history",
+    "DVD",
+    "housing",
+    "Survey of Household Spending",
+    "quiz"
+  ],
+  "icon": "cassette-tape",
+  "url": "/householdrewind/",
+  "source": "https://github.com/jsdyer/householdrewind",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Statistics Canada’s Survey of Household Spending covers household equipment in 1997–2009 and dwelling and equipment estimates in 2010–2023. The two survey designs are shown separately."
   }
 }

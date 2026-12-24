@@ -1,40 +1,164 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="rewind">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="{{DESCRIPTION}}">
+<title>Explore household technology in Canada, 1997–2023 · CoolCode</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="preload" as="font" href="./body.woff2" type="font/woff2" crossorigin>
+<script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<a class="skip" href="#main">Skip to the controls</a>
+<header>
+<nav class="row"><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#sources">Sources &amp; survey notes ↓</a></nav>
+<div class="mast"><h1>{{TITLE}}</h1><div><p>What did Canadian households have at home? Slide through the years from 1997 to 2023.</p>{{COMMITMENTS}}</div></div>
+</header>
+<main id="main">
+<nav id="modes" aria-label="Views" hidden>
+<button data-mode="room">Living room</button><button data-mode="year">Explorer</button><button data-mode="quiz">Quiz</button>
+<button id="copy">Copy link</button></nav>
+<p id="loading" role="status">Loading survey records…</p>
+<noscript>Enable JavaScript to move through the years, take the quiz and download selections. Use the official tables below to explore the data directly.</noscript>
+<p id="share" role="status"></p>
+<section id="room" hidden aria-label="Living room">
+<div class="stage">
+<div class="scene">
+<svg id="art" viewBox="0 0 700 385" role="img" aria-labelledby="caption" xmlns="http://www.w3.org/2000/svg">
+<title id="caption">An illustrated living room with a television showing the selected survey year</title>
+<defs>
+ <pattern id="wall" width="48" height="50" patternUnits="userSpaceOnUse"><path d="M24 2q2 19 14 23-12 4-14 23-2-19-14-23Q22 21 24 2" fill="#9b4457" opacity=".16"/></pattern>
+ <pattern id="scan" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="1.7" fill="#161931" opacity=".35"/></pattern>
+ <pattern id="win" width="18" height="19" patternUnits="userSpaceOnUse"><path d="M2 3h7v9H2Z" fill="#ffbd5d"/></pattern>
+ <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#715db9"/><stop offset=".51" stop-color="#fa8683"/><stop offset="1" stop-color="#ffdb78"/></linearGradient>
+ <linearGradient id="tube" x2=".8" y2="1"><stop stop-color="#284d75"/><stop offset=".55" stop-color="#1d2346"/><stop offset="1" stop-color="#492967"/></linearGradient>
+ <g id="speaker"><rect width="49" height="101" rx="3" fill="#583443"/><rect x="5" y="5" width="39" height="90" fill="#27203d"/><circle cx="24.5" cy="28" r="10" fill="#fc8d53"/><circle cx="24.5" cy="68" r="17" fill="#efa161"/><circle cx="24.5" cy="68" r="7" fill="#261d40"/></g>
+ <g id="vhs"><rect width="116" height="25" rx="2" fill="#242037"/><path stroke="#756181" stroke-width="5" d="M6 9h61"/><path stroke="#f3e7b4" stroke-width="4" d="M6 18h8m3 0h8m3 0h8"/><path stroke="#84ecba" stroke-width="4" d="M80 13h23"/></g>
+ <g id="plant" fill="#136263"><path d="M0 0q-48 7-54-39Q-5-42 0 0m5 0q50 4 51-37Q7-34 5 0M2 0q-43-52-3-86Q25-61 2 0"/><path fill="#2fae87" d="M-6 7q-30-4-29-46Q-3-23-6 7M2-16q1-41 42-43-8 41-42 43"/><path d="M-28-4h56l-7 41h-42Z" fill="#f6d69a"/><path d="M-24 7h48l-2 10h-44Z" fill="#e46753"/></g>
+</defs>
+<rect width="700" height="385" fill="var(--wall)"/><rect width="700" height="315" fill="url(#wall)" class="vintage"/>
+<path d="M0 297h700v88H0z" fill="#99515b"/><path stroke="#6f394d" stroke-width="4" d="M0 323h700M0 360h700M125 298 74 385m530-87 54 87"/>
+<ellipse cx="349" cy="349" rx="259" ry="35" fill="#502748"/><ellipse cx="349" cy="349" rx="248" ry="29" fill="#c75566"/><ellipse cx="349" cy="349" rx="208" ry="23" fill="none" stroke="#ffbc66" stroke-width="4"/>
+<!-- Apartment window at dusk -->
+<rect x="478" y="-8" width="211" height="226" fill="#653447"/><path fill="url(#dusk)" d="M488 0h192v206H488z"/>
+<circle cx="605" cy="86" r="40" fill="#ffe9a5"/>
+<path d="M488 141l41-45 33 36 28-27 31 15 42-44 17 9v121H488Z" fill="#965396"/>
+<path fill="#4e3671" d="M505 204v-73h27v-25h25v55h25v-29h54V93h31v112z"/><path d="M540 113h15v60h-15zm60 29h31v62h-31zm42-42h22v90h-22z" fill="url(#win)"/>
+<path d="M579 0v210M488 83h192" stroke="#663246" stroke-width="8"/><path d="M475 2h219M475 14h219M475 26h219" stroke="#ffd28b" stroke-width="8"/>
+<path d="M461 0h62l-28 131 13 99h-44zm246 0h-61l28 131-13 99h46z" fill="var(--curtain)"/>
+<path d="M488 0l-10 131 7 100M683 0l5 130-6 101" fill="none" stroke="#43224e" opacity=".35" stroke-width="9"/>
+<!-- Framed record and a pendant lamp -->
+<g transform="translate(118 24)"><rect width="95" height="117" fill="#482642"/><rect x="6" y="6" width="83" height="105" fill="#ffebac"/><rect x="13" y="13" width="69" height="70" fill="#dd4b58"/><circle cx="48" cy="48" r="30" fill="#282239"/><circle cx="48" cy="48" r="20" stroke="#675172" fill="none"/><circle cx="48" cy="48" r="10" fill="#ffbc46"/><path stroke="#543653" stroke-width="6" d="M14 94h44m4 0h18"/></g>
+<path d="M52 0v58" stroke="#472143" stroke-width="7"/><circle cx="52" cy="86" r="21" fill="#ffec8f"/><path d="M2 82q4-44 50-44t50 44z" fill="#ba3552"/><path d="M9 78h88" stroke="#ff7952" stroke-width="12" stroke-linecap="round"/>
+<path fill="#ffec8f" opacity=".18" d="M6 86h89l74 212H0z"/>
+<!-- Television and console -->
+<rect x="154" y="262" width="392" height="73" rx="6" fill="#6b3446"/><rect x="164" y="273" width="372" height="51" rx="3" fill="#3f213e"/>
+<path stroke="#532742" stroke-width="13" d="M182 330v14m336 0v-14"/>
+<rect x="142" y="254" width="416" height="16" rx="4" fill="#ec8d47"/><use href="#speaker" x="166" y="153"/><use href="#speaker" x="483" y="153"/>
+<g class="tube-set"><path fill="none" stroke="#38223a" stroke-width="6" stroke-linecap="round" d="m307 17 48 49 54-58"/><rect x="220" y="58" width="258" height="196" rx="20" fill="#633849"/><rect x="217" y="52" width="254" height="195" rx="17" fill="#302641"/><rect x="225" y="60" width="238" height="180" rx="14" fill="#88717b"/><path d="M249 228h55m5 0h44m33 0h12m6 0h12" stroke="#302641" stroke-width="5"/><circle cx="437" cy="228" r="4" fill="#80edbc"/></g>
+<g class="flat"><path d="M321 224h56v23h61v7H260v-7h61z" fill="#251f37"/><rect x="190" y="49" width="318" height="179" rx="6" fill="#261c37"/><rect x="198" y="57" width="302" height="163" fill="url(#tube)"/></g>
+<rect x="235" y="69" width="218" height="145" rx="17" fill="url(#tube)"/>
+<g transform="translate(265 86)"><rect fill="#ffda6d" width="31" height="10"/><rect x="31" fill="#95ead5" width="31" height="10"/><rect x="62" fill="#5fc988" width="31" height="10"/><rect x="93" fill="#ff8a9c" width="31" height="10"/><rect x="124" fill="#c390ef" width="31" height="10"/></g>
+<text id="display" x="345" y="162" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="71" fill="#fff7be">1997</text>
+<text id="channel" x="344" y="194" text-anchor="middle" font-family="monospace" letter-spacing="2" font-size="16" fill="#92f2cc">◀◀ REWIND</text>
+<rect class="tube-set" x="235" y="69" width="218" height="145" rx="17" fill="url(#scan)"/>
+<use class="vintage" href="#vhs" x="231" y="275"/><use class="vintage" href="#vhs" x="231" y="301"/>
+<g class="dvd"><rect x="355" y="282" width="129" height="23" rx="3" fill="#dfd3bf"/><path d="M368 291h68m14 0h13" stroke-width="4" stroke="#47415b"/></g>
+<g class="wifi"><path fill="#fbebde" d="M380 305h119v15H380Z"/><path stroke-width="6" stroke="#fbebde" d="M389 305v-28m98 28v-28"/><path stroke-width="4" stroke="#24866a" d="M401 313h4m5 0h4m5 0h4"/></g>
+<path d="M184 278v44m12-38v38m12-44v44m13-39v39" stroke-width="8" stroke="#d35768"/><path d="M184 281v18m24-16v18" stroke-width="7" stroke="#ffd791"/>
+<!-- Desk, landline, mobile and computers -->
+<rect x="30" y="236" width="108" height="79" fill="#703646"/><rect x="23" y="226" width="122" height="13" fill="#e68049"/><path d="M39 248h89v25H39zm0 32h89v26H39z" fill="#b85748"/><path d="M75 257h17m-17 33h17" stroke="#ffcb6c" stroke-width="5"/>
+<g class="land"><path d="m45 225 14-34h52l13 34z" fill="#e6433b"/><path d="M46 194q2-12 38-12t38 12" fill="none" stroke-linecap="round" stroke="#a82044" stroke-width="17"/><circle cx="84" cy="210" r="10" fill="#ffe2a3" stroke="#92223c" stroke-width="5"/></g>
+<g class="mobile"><path d="m55 225 24-69h39l-24 69z" fill="#24233b"/><path d="m65 210 15-48h31l-16 48z" fill="#64d4c4"/><path d="M85 170h16m-18 7h11" stroke="white" stroke-width="4"/></g>
+<g transform="translate(538 246)"><path fill="#6e3543" d="M7 14h14v64H7zm117 0h14v64h-14z"/><rect width="144" height="18" rx="3" fill="#ce7341"/>
+<g class="desktop"><rect x="19" y="-96" width="107" height="83" rx="8" fill="#f3d19b"/><rect x="28" y="-87" width="89" height="62" rx="7" fill="#255673"/><path stroke="#7ff7bd" stroke-width="5" d="M39-71h41M39-60h55M39-49h17"/><rect x="8" y="-13" width="130" height="13" rx="3" fill="#fee8bf"/></g>
+<g class="laptop"><rect x="9" y="-82" width="125" height="77" rx="6" fill="#29213f"/><path fill="#5ecbb3" d="M15-76h113v64H15z"/><path fill="#b7f3de" d="M15-12 61-59l28 27 12-16 27 36z"/><rect y="-8" width="142" height="8" rx="3" fill="#f6edc8"/></g>
+</g>
+<use href="#plant" transform="translate(674 317) scale(.77)"/><use href="#plant" transform="translate(32 322) scale(.6)"/>
+<g class="vintage" transform="translate(288 343) rotate(-6)"><rect width="86" height="32" rx="4" fill="#2b213e"/><rect x="8" y="6" width="70" height="17" fill="#ffdca6"/><circle cx="23" cy="14" r="6" fill="#692e43"/><circle cx="62" cy="14" r="6" fill="#692e43"/></g>
+<g class="dvd" transform="translate(410 362)"><ellipse rx="37" ry="13" fill="#ffda72"/><ellipse rx="25" ry="10" fill="#94e2d7"/><ellipse rx="7" ry="3" fill="#59244d"/></g>
+</svg>
+<div class="scrub">
+<div class="controls"><button id="back" aria-label="Previous survey year">◀︎</button><label for="year"><span>Survey year</span> <output id="stamp">1997</output></label><button id="next" aria-label="Next survey year">▶︎</button>
+<button id="play">▶︎ Play</button></div>
+<input type="range" id="year" min="0" step="1" value="0">
+<div id="ticks"></div>
+</div>
+</div>
+<div class="paper">
+<div class="row"><p class="kicker" id="tape"></p><span class="label" title="Survey of Household Spending">SHS</span></div>
+<label id="where">Survey area<select id="place"></select></label>
+<h2 id="roomTitle" aria-live="polite"></h2>
+<div id="bars"></div><p class="minor">Select a bar to compare it with another item or place.</p>
+</div>
+</div>
+<div id="story" class="row"></div>
+<p class="small" id="roomNote"></p>
+<div id="roomSource" class="base"></div>
+</section>
+<section id="yearView" hidden aria-labelledby="explorer">
+<div class="paper">
+<div class="row"><h2 id="explorer">Survey explorer</h2><button id="download">Download CSV</button></div>
+<a href="#measures" id="see">See selected figures ↓</a>
+<div id="find">
+<label>Find any series<input type="search" id="query" placeholder="Try Vancouver VCR or fibre" autocomplete="off" maxlength="100"></label>
+<div id="hits"></div>
+</div>
+<div class="inputs">
+<label>Survey edition<select id="edition"></select></label>
+<label>Measure<select id="stat"><option value="1">Percent of households</option><option value="2">Counts &amp; survey statistics</option></select></label>
+</div>
+<div id="quick"></div>
+<div class="inputs">
+<div class="pair a"><label>A · Survey area<select id="g"></select></label>
+<label>Household item or characteristic<select id="a"></select></label>
+</div>
+<div class="pair b"><label>B · Compare with<select id="h"></select></label>
+<label>Same unit only<select id="b"></select></label></div>
+</div>
+<div id="measures" tabindex="-1" role="group" aria-label="Selected estimates"></div>
+<div class="row"><h3 id="axis"></h3><span id="max"></span></div>
+<div id="chart" role="group" aria-label="Select an observation year"></div>
+<p id="spacing" class="minor"></p>
+<div id="evidence" aria-live="polite"></div>
+<div class="jump row"><button id="adjust">Change items ↑</button><button id="toRoom">Living room</button></div>
+<details id="values"><summary>Annual figures &amp; record numbers</summary><div id="sheet"></div></details>
+</div>
+<p class="small" id="compareNote"></p><div id="compareSource" class="base"></div>
+</section>
+<section id="quiz" hidden aria-labelledby="prompt">
+<div class="paper">
+<div class="row"><strong class="kicker" id="round"></strong><span id="score"></span></div>
+<div class="cassette"><span class="spool"></span><span id="quizYear"></span><span class="spool"></span></div>
+<h2 tabindex="-1" id="prompt">Which figure was higher in Canada?</h2>
+<p id="setup">Pick the larger share of households in that year’s survey. Each correct guess earns one point.</p>
+<div id="answers"></div>
+<div id="reveal" hidden><p id="outcome" role="status"></p><p id="extra"></p>
+<div class="row"><button id="investigate">Explore these figures</button><button id="advance">Next question →</button></div></div>
+</div>
+<div id="quizSource" class="base"></div>
+</section>
+<!-- common-use-links -->
+<details id="sources"><summary>Sources, definitions &amp; survey changes</summary>
+<p>Statistics Canada’s Survey of Household Spending estimates the share and number of households reporting different items. One household can belong to several categories. The figures describe households, so they do not count devices or people. The room illustration imagines the period. It does not depict an actual surveyed home.</p>
+<h3>1997–2009 · Household equipment</h3>
+<p><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110021601">Table 11-10-0216-01</a> · <a href="https://www150.statcan.gc.ca/n1/tbl/csv/11100216-eng.zip">Official ZIP</a> · <a href="./11100216.json">Saved data</a> · Released March 13, 2017.</p>
+<p>For example, in 1997, 24.5% of Canadian households reported two or more VCRs and 17.4% reported using the internet from home. In <b>11100216.csv</b>, look for records 23 and 25, vectors v28469594 and v28469596. The header counts as record 1. <a href="#year=1997&amp;g=1&amp;a=22&amp;b=24">Compare those two series.</a></p>
+<p>Canada includes the territories in 1998, 1999 and odd years from 2001 in this edition. For 1997 the Northwest Territories included Nunavut, with partial survey coverage in the Northwest Territories and Yukon. Statistics Canada revised weights for earlier years. From 2006, the interview date replaced December 31 as the reference date. Small samples limit figures for Québec City, Ottawa and Victoria in 2008 and 2009.</p>
+<h3>2010–2023 · Dwellings &amp; household equipment</h3>
+<p><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110022801">Table 11-10-0228-01</a> · <a href="https://www150.statcan.gc.ca/n1/tbl/csv/11100228-eng.zip">Official ZIP</a> · <a href="./11100228.json">Saved data</a> · Released September 18, 2026.</p>
+<p>The 2010 survey redesign limits comparisons across the two editions. This table covers the ten provinces and two regional groupings. Starting in 2012 a household with multiple internet connections can appear in several categories. Survey weights changed in 2017 and 2023. The survey runs every two years from 2017. The chart gives each survey year equal space.</p>
+<h3>Reading the estimates</h3>
+<p>The Explorer compares items in matching units, within one survey design. For example, a reported count of 150 in thousands represents about 150,000 households. Sample sizes are unscaled. Pre-tax income uses dollars of the period. The quiz scores the published percentages. Small gaps may reflect sampling variation.</p>
+<p><b>Unavailable (..)</b> means the publisher has no figure for this period. <b>Unreliable (F)</b> means the estimate fails publication criteria. <b>No row</b> means the CSV has no matching record. None of these means zero. A <b>t</b> marks a terminated series. CSV downloads preserve available source rows, raw values and flags. If Statistics Canada revises a download, match by vector and year.</p>
+<p>Adapted from Statistics Canada under the <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>. This independent project has no affiliation with Statistics Canada.</p>
+</details>
+</main>
+<footer>
+<p>By Jeffrey Dyer · Checked December 23, 2026. Your selections and quiz answers stay in this tab. Copied links include the view and survey choices. The CoolCode counter receives the tool ID.</p>
+<nav class="row"><a href="https://coolcode.ca/plateflip/">Play Plate Flip</a><a href="https://coolcode.ca/buried/">Buried in the Reports</a><a href="{{SOURCE_URL}}">Source code</a>{{ISSUE_LINK}}</nav>
+</footer></body></html>

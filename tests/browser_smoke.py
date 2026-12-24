@@ -1,93 +1,97 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Exercise all three modes with the application deployed under its public slug."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import shutil
 import tempfile
-import sys
-import threading
+import shutil
+from threading import Thread
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from build import build
+ROOT=Path(__file__).resolve().parents[1]
 
-
-class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
+def exercise(page):
+    g=page.locator
+    page.set_default_timeout(7000)
+    def fits():
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    g('#room').wait_for()
+    assert '24.5%' in g('#bars').inner_text()
+    assert 'v28469596' in g('#roomSource').text_content()
+    fits()
+    g('#next').click()
+    g('#next').click()
+    assert '33.4%' in g('#bars').inner_text()
+    assert g('#display').text_content()=='1999'
+    g('#bars button').first.click()
+    assert '4,787' in g('#evidence').inner_text()
+    assert page.url.endswith('#year=1999&g=1&a=22&b=24')
+    g('.mark').first.click()
+    assert '24.5%' in g('#evidence').inner_text()
+    g('#quick button').first.click()
+    page.reload()
+    g('#evidence').wait_for()
+    assert '69.1%' in g('#evidence').inner_text() and '73.7%' in g('#evidence').inner_text()
+    g('#values summary').click()
+    fits()
+    with page.expect_download() as download:g('#download').click()
+    csv=download.value.path().read_text()
+    assert 'Halifax, Nova Scotia' in csv and 'Vancouver, British Columbia' in csv
+    assert len(csv.splitlines())==27
+    g('#quick button').last.click()
+    assert '39.4%' in g('#evidence').inner_text()
+    g('#stat').select_option('2')
+    g('#a').select_option('4')
+    assert '2.45' in g('#evidence').inner_text()
+    g('#query').fill('v28469594')
+    g('#hits button').click()
+    assert g('#a').input_value()=='22'
+    g('#g').select_option('29')
+    g('.mark').last.click()
+    assert 'Unreliable' in g('#evidence').inner_text()
+    g('[data-mode="room"]').click()
+    g('#place').select_option(label='Canada')
+    g('#year').press('End')
+    assert g('#display').text_content()=='2023'
+    assert '95.6%' in g('#bars').inner_text()
+    g('#play').click()
+    assert g('#display').text_content()=='1997'
+    g('#play').click()
+    g('[data-mode="quiz"]').click()
+    for i,n in enumerate([1,0,1,1,0,1]):
+        g('#answers button').nth(n).click()
+        assert 'record' in g('#answers').inner_text()
+        fits()
+        if i==0:
+            g('#investigate').click()
+            assert '22.0%' in g('#evidence').inner_text()
+            g('[data-mode="quiz"]').click()
+        if i==5:assert '6 out of 6' in g('#outcome').inner_text()
+        g('#advance').click()
+    g('[data-mode="room"]').click()
+    g('#year').press('Home')
+    page.evaluate('window.scrollTo(0,0)')
+    fits()
 
 def main():
-    screenshots = ROOT / "browser-checks"
-    screenshots.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as temporary:
-        shutil.copytree(ROOT / "dist", Path(temporary) / "example-tool")
-        example = Path(temporary) / "preset-fixture"
-        example.mkdir()
-        shutil.copytree(ROOT / "web", example / "web")
-        shutil.copytree(ROOT / "examples/common-pages", example / "common-pages")
-        for name in ("tool.json", "README.md"):
-            shutil.copyfile(ROOT / name, example / name)
-        build(example)
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
-        threading.Thread(target=server.serve_forever, daemon=True).start()
+    with tempfile.TemporaryDirectory()as tmp:
+        shutil.copytree(ROOT/'dist',Path(tmp)/'householdrewind')
+        server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=tmp))
+        Thread(target=server.serve_forever,daemon=True).start()
         try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 1000})
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").input_value() == "Halifax\nLangley\nHalifax\nVancouver"
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert "1 duplicate removed" in page.locator("#status").inner_text()
-                page.locator("#input").fill('<img src=x onerror="alert(1)">\n<img src=x onerror="alert(1)">')
-                assert page.locator("#output").input_value() == '<img src=x onerror="alert(1)">'
-                assert page.locator("img").count() == 0
-                page.locator("#clear").click()
-                assert page.locator("#output").input_value() == ""
-                assert "Paste one item per line" in page.locator("#status").inner_text()
-                page.locator("#sample").click()
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").bounding_box()["y"] < 844
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
-                page.goto(f"http://127.0.0.1:{server.server_port}/preset-fixture/dist/remove-duplicate-cities/")
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.locator("#input").fill("Surrey\nSurrey\nOttawa")
-                assert page.locator("#output").input_value() == "Surrey\nOttawa"
-                page.get_by_role("button", name="Restore example").click()
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                for mode in ("light", "dark"):
-                    page.emulate_media(color_scheme=mode)
-                    for theme in ("forest", "clay", "orchid", "lagoon", "cobalt"):
-                        ratios = page.evaluate("""theme => {
-                          document.documentElement.dataset.theme = theme;
-                          function luminance(rgb) {
-                            const values = rgb.match(/[0-9]+/g).slice(0,3).map(n => n/255)
-                              .map(c => c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4);
-                            return .2126*values[0]+.7152*values[1]+.0722*values[2];
-                          }
-                          return [['body','body'],['#status','section'],['#input','#input'],['#sample','#sample']]
-                            .map(([fg,bg]) => {
-                              const a=luminance(getComputedStyle(document.querySelector(fg)).color);
-                              const b=luminance(getComputedStyle(document.querySelector(bg)).backgroundColor);
-                              return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
-                            });
-                        }""", theme)
-                        assert min(ratios) >= 4.5, (theme, mode, ratios)
-                assert not errors, errors
-                browser.close()
-            print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")
-        finally:
-            server.shutdown()
+            with sync_playwright()as pw:
+                b=pw.chromium.launch()
+                for width in [320,1280]:
+                    page=b.new_page(viewport={'width':width,'height':860})
+                    errors=[]
+                    page.on('pageerror',lambda e:errors.append(str(e)))
+                    page.route('**/assets/*',lambda r:r.fulfill(body=''))
+                    page.goto('http://127.0.0.1:'+str(server.server_port)+'/householdrewind/')
+                    exercise(page)
+                    assert not errors,errors
+                    page.screenshot(path=ROOT/'browser-checks'/f'{width}.png')
+                    page.close()
+                b.close()
+        finally:server.shutdown()
+    print('Household Rewind passed at 320 and 1280 pixels')
 
-
-if __name__ == "__main__":
-    main()
+if __name__=='__main__':main()

@@ -1,0 +1,50 @@
+{
+  "11100216": {
+    "id": "11-10-0216-01",
+    "title": "Household equipment",
+    "checked": "2026-12-23",
+    "released": "2017-03-13",
+    "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100216-eng.zip",
+    "page": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110021601",
+    "sha256": "c9c9009aadaf113a242de89c25cb57a2b613141ea68683c6ed44c715b487bede",
+    "years": [
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009
+    ],
+    "rows": 34770
+  },
+  "11100228": {
+    "id": "11-10-0228-01",
+    "title": "Dwelling characteristics and household equipment",
+    "checked": "2026-12-23",
+    "released": "2026-09-18",
+    "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100228-eng.zip",
+    "page": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110022801",
+    "sha256": "1bc3ede2f129ef05a88ad766925b7170a113561d6c6a34f55359b0fe78dfef9d",
+    "years": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2019,
+      2021,
+      2023
+    ],
+    "rows": 15002
+  }
+}

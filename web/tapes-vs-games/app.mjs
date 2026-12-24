@@ -134,4 +134,6 @@ fetch('./survey.json').then(r=>r.json()).then(data=>{
   $('unveil').onclick=()=>reveal();
   $('next').onclick=random;
   load(p.get('show')==='1');
-}).catch(()=>{$('error').textContent='The survey did not load. Use the original file below.';});
+  $('game').disabled=false;
+  $('game').setAttribute('aria-busy','false');
+}).catch(()=>{$('game').setAttribute('aria-busy','false');$('error').textContent='The survey did not load. Use the original file below.';});

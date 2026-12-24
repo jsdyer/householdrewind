@@ -21,6 +21,12 @@ class Collector(unittest.TestCase):
                 self.assertEqual(spec[key], r[key])
             self.assertEqual(sum(len(x[3]) for x in r['series'].values()),spec['rows'])
 
+    def test_original_statcan_archives_reproduce_both_tables(self):
+        for code in SOURCES:
+            path = ROOT / 'archive' / '2026-12-24' / (code+'-eng.zip')
+            expected = json.loads((ROOT / 'web' / (code+'.json')).read_text())
+            self.assertEqual(json.loads(json.dumps(archive(code,path.read_bytes()))), expected)
+
     def test_reordered_records_keep_original_locations(self):
         data=parse([sample(2001,'F',''),sample(2000)],self.spec)
         self.assertEqual(data['series']['1.1.3'][3],{2000:['20.1',3],2001:['F',2]})

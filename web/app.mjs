@@ -1,3 +1,4 @@
+import {milestones} from './milestone-view.mjs';
 import {code,span,forGeo,keyGeo,matchYear,label,selection,observation,pair,topics,searchIndex,search,
   answer,defaultPair,parseLink,serialize,asCSV} from './model.mjs';
 
@@ -21,7 +22,7 @@ const title=o=>label(spec,t,o.a);
 const rowText=o=>o.record?'record '+fmt(o.record)+(o.status?' · '+o.status:'')+(o.terminated?' · t':''):'no row';
 const sourceText=o=>o.vector+' · '+rowText(o);
 const first=t=>t.years[0];
-let index;
+let index, milestonesView;
 
 function source(id,table,parts){
   const box=$(id);
@@ -49,12 +50,17 @@ function updateLink(){
   history.replaceState(null,'',serialize(s));
   $('share').replaceChildren();
 }
-function show(mode){
+function show(mode,hash){
   stop();
   s.mode=mode;
+  $('milestone').hidden=mode!=='milestone';
   $('room').hidden=mode!=='room'; $('yearView').hidden=mode!=='year'; $('quiz').hidden=mode!=='quiz';
   for(const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
-  if(mode==='room') room();
+  if(mode==='milestone')milestonesView.open(hash);
+  if(mode==='room'){
+    document.querySelector('#room .scene').prepend($('art'));
+    room();
+  }
   if(mode==='year') explorer();
   if(mode==='quiz') { updateLink(); quiz(); }
 }
@@ -74,6 +80,7 @@ function bar(o,fn,table=t){
   return b;
 }
 function stop(){
+  milestonesView?.stop();
   clearInterval(timer);timer=null;$('play').textContent='▶︎ Play';
 }
 function stepBy(n){
@@ -249,9 +256,40 @@ function quiz(){
   }
 }
 function loadLink(){
-  s=parseLink(db,spec,location.hash);t=matchYear(db,s.y);show(s.mode);
+  const hash=location.hash;
+  s=parseLink(db,spec,hash);t=matchYear(db,s.y);
+  show(!hash || hash.startsWith('#milestone=')?'milestone':s.mode,hash);
+}
+async function copy(fragment,message){
+  stop();
+  const url=new URL(fragment,location.href).href;
+  const output=$('share');
+  const trigger=document.activeElement;
+  try{
+    await navigator.clipboard.writeText(url);
+    output.textContent=message;
+    if(trigger?.matches('#saveChart,#shareCard,#sendGame,#copy')){
+      const label=trigger.textContent;
+      if(label!=='Copied!'){
+        trigger.textContent='Copied!';
+        setTimeout(()=>{trigger.textContent=label;},1600);
+      }
+    }
+    return;
+  }
+  catch{
+    const input=el('input');input.readOnly=true;input.value=url;input.setAttribute('aria-label','Copy this link');
+    output.replaceChildren('Copy this link ',input);input.select();
+  }
+  output.scrollIntoView({block:'nearest'});
 }
 function connect(){
+  milestonesView=milestones(db,spec,{$,el,button,options,link,copy,caveats,showSeries:openView,visitRoom:({y,g})=>{
+    t=matchYear(db,y);
+    Object.assign(s,defaultPair(spec,t),{g,h:g,y});
+    show('room');
+    $('modes').scrollIntoView();
+  }});
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>show(b.dataset.mode));
   $('query').oninput=e=>{
     const term=e.target.value.trim(),box=$('hits');box.replaceChildren();
@@ -296,17 +334,10 @@ function connect(){
     const url=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/csv;charset=utf-8'}));
     const a=link('',url);a.download='household-rewind-'+code(t)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
   };
-  $('copy').onclick=async()=>{
-    stop();
-    const url=new URL(serialize(s),location.href).href;
-    try{await navigator.clipboard.writeText(url);$('share').textContent=s.mode==='quiz'?'Quiz link copied. Scores stay here.':'Link copied.'}
-    catch{
-      const input=el('input');input.readOnly=true;input.value=url;input.setAttribute('aria-label','Copy this link');
-      $('share').replaceChildren('Copy this link ',input);input.select();
-    }
-  };
+  $('copy').onclick=()=>copy(s.mode==='milestone'?milestonesView.fragment():serialize(s),
+    s.mode==='quiz'?'Quiz link copied. Scores stay here.':'Link copied.');
   window.addEventListener('hashchange',()=>{
-    if(/^#(year=|room=|quiz)/.test(location.hash)){loadLink();$('modes').scrollIntoView()}
+    if(!location.hash||/^#(year=|room=|quiz|milestone=)/.test(location.hash)){loadLink();$('modes').scrollIntoView()}
     else if(location.hash==='#sources'){stop();$('sources').open=true}
   });
   const notes=location.hash==='#sources';

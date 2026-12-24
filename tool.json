@@ -1,7 +1,7 @@
 {
   "id": "householdrewind",
   "title": "Household Rewind",
-  "description": "Revisit Canadian household technology since 1997 and guess how much time teens spent on VCR movies and computer games in the 1990s.",
+  "description": "Guess when most Canadian households went online. Watch ten provinces light up by year and explore the technology in a retro living room.",
   "category": "explorers",
   "tags": [
     "Statistics Canada",
@@ -16,7 +16,12 @@
     "quiz",
     "VCR movies",
     "computer games",
-    "teen screen time"
+    "teen screen time",
+    "home internet",
+    "DVD player",
+    "technology milestones",
+    "Canadian provinces",
+    "guess the year"
   ],
   "icon": "cassette-tape",
   "url": "/householdrewind/",

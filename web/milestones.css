@@ -1,0 +1,141 @@
+/* A year quiz on the TV, then a street that lights up as the survey plays. */
+#yearGame,#results{display:grid;grid-template-columns:1.05fr 1fr;gap:14px}
+#milestone :is(#yearGame,#milestoneView){scroll-margin-top:12px}
+#gameRoom{min-width:0;display:grid;place-items:center;overflow:hidden;border-radius:17px;border:3px solid #75547d;background:#422444}
+#gameRoom #art{height:100%;object-fit:cover;align-self:stretch}
+#questionCard{background:linear-gradient(150deg,#ffedb8,#ffc47f);display:flex;flex-direction:column;justify-content:center;gap:10px}
+#yearPrompt{font-size:clamp(26px,2.9vw,35px);text-wrap:pretty}
+#gameScore,#gameRound{font:800 14px var(--mono);text-transform:uppercase}
+#gameScore{color:#733351}
+#yearHint{font-weight:650;margin:0;line-height:1.23}
+#yearChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:4px}
+#yearChoices button{padding:.52em 0 .43em;font:900 clamp(20px,2.1vw,27px)/1.12 var(--mono);background:var(--ink);color:var(--cream);border:2px solid #48365b;box-shadow:0 5px #a24051;transition:transform .12s}
+#yearChoices button:hover,#yearChoices button:active{transform:translateY(3px);box-shadow:0 2px #943a47;color:var(--mint)}
+#questionCard .links button{border:0;background:none;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+#questionCard .links button:hover{color:#00584a}
+#gameResult{font-size:clamp(16px,1.95vw,21px);font-weight:800}
+#verdictBar{background:var(--mint);color:var(--ink);padding:10px 15px;border-radius:12px;margin-bottom:12px}
+#nextCard,#playCustom,#saveChart{background:var(--lemon)}
+:is(#nextCard,#playCustom,#saveChart):hover{background:#ffe9ab}
+#editionPanel{padding:12px 18px 16px;background:#352a55;border-radius:16px;margin-top:12px}
+#milestoneTitle{font-size:clamp(20px,2.65vw,27px)}
+.milestoneOptions{display:grid;grid-template-columns:1.21fr 2.2fr 1.95fr 1.12fr .75fr;gap:9px;margin-top:6px}
+#mLimit{display:block;margin-top:4px;font-size:16px}
+#mWarning:empty{display:none}
+#results{grid-template-columns:1fr 1.13fr;gap:12px}
+#results>div{min-width:0;border-radius:16px;padding:20px}
+#mStats{background:var(--cream);color:var(--ink)}
+#mSubject{margin:0 0 5px;color:#7f2853;overflow-wrap:anywhere;text-wrap:pretty}
+#mFinding b{display:block;font-size:clamp(21px,2.7vw,27px);line-height:1.12}
+#mFinding span{font-size:17px;font-weight:680;display:block;margin-top:3px}
+#mGlance{color:var(--sea);font-size:24px;margin-top:10px;font-variant-numeric:tabular-nums}
+#mChart{height:124px;display:flex;align-items:stretch;position:relative;gap:2px;margin:5px 0 24px;background:repeating-linear-gradient(to top,#bbaca1 0 1px,transparent 1px 25%)}
+#mChart:after{content:"";position:absolute;bottom:var(--limit);width:100%;border-bottom:2px dashed #a22d56;pointer-events:none;filter:drop-shadow(0 1px #fff2d5)}
+#mChart button{flex:1;background:transparent;display:flex;align-items:end;justify-content:center;border:none;padding:0;position:relative;border-radius:4px}
+#mChart button:hover{background:#ffda9b}
+#mChart button[aria-pressed=true]{background:#ffda9b;box-shadow:inset 0 0 0 2px #292243}
+.mBar{width:66%;background:#89799b;border-radius:3px 3px 0 0;min-height:2px}
+.hit .mBar{background:#087165}
+.mDate{position:absolute;bottom:-20px;font:700 13px var(--mono)}
+#mChart button[aria-pressed=true] .mDate{color:#822053;text-decoration:underline;text-underline-offset:2px}
+.absent .mBar{display:none}
+#mTicks{font:700 14px var(--mono);color:#7f2853}
+.playback{display:flex;align-items:center;gap:10px;margin-top:9px}
+.playback button,#street button,#playCustom,#nextCard{font-size:15px;padding:6px 12px}
+#mPlay{min-width:89px;background:var(--mint)}
+#mFirst{white-space:nowrap;flex-shrink:0}
+#mFirst:disabled{opacity:.55}
+#mScrub{flex:1;min-width:30px;padding:0;margin:0;accent-color:#9c305d}
+#mStats .minor{font-size:13px;margin-bottom:0}
+#street{background:linear-gradient(#34305f 0%,#543b74 52%,#904c70 78%,#392948 78%);border:2px solid #745d95;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+#street h3{margin:0;font-size:clamp(19px,2vw,24px)}
+#lights{color:var(--lemon);font:800 17px var(--mono)}
+#lightLabel{margin:0;font-size:16px;font-weight:700}
+#regions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#street #regions button{background:#24213f;color:#f3eaff;display:grid;justify-items:center;min-height:92px;gap:1px;border:2px solid transparent;padding:5px 0;border-radius:9px;font-size:15px;font-variant-numeric:tabular-nums}
+#street #regions button:hover{border-color:var(--mint)}
+#street #regions button[aria-pressed=true]{border-color:var(--cream);outline:2px solid #2b213d}
+#street #regions .lit{background:#174752;color:#fff4c2}
+#street #regions .empty{color:#c3b9d7}
+#regions strong{font-size:16px}
+#street #regions .lit span{color:#ffda72}
+#regions .house{width:min(84%,51px);height:44px;position:relative;display:block;--wood:#807ab2;--roof:#b7a5d9;--glass:#30264e}
+#regions .house:before,#regions .house:after{content:"";position:absolute}
+#regions .house:before{inset:10px 9% 1px;background:var(--wood);clip-path:polygon(50% 0,100% 26%,100% 100%,0 100%,0 26%)}
+#regions .house:after{inset:0;background:var(--roof);clip-path:polygon(0 39%,48% 0,68% 16%,68% 4%,82% 4%,82% 26%,100% 39%,100% 48%,48% 13%,0 48%)}
+#regions .house .windows{position:absolute;top:46%;left:18%;width:25%;height:30%;background:linear-gradient(90deg,transparent 43%,#372747 43% 57%,transparent 57%),linear-gradient(transparent 43%,#372747 43% 57%,transparent 57%),var(--glass)}
+#regions .house .door{position:absolute;top:46%;right:19%;bottom:1px;width:24%;background:#452750;border-top:6px solid var(--glass)}
+#regions .lit .house{--wood:#f7995f;--roof:#ffcf70;--glass:#fff29c}
+#regions .lit:nth-child(even) .house{--wood:#57baa9;--roof:#b4f5df}
+#regions .lit .windows{box-shadow:0 0 10px #ffdd7c}
+#regions .empty .house{opacity:.45}
+#key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px}
+#key span:first-child{color:#ffe09b}
+#street>.row:last-child{font-size:14px}
+#street #national[aria-pressed=true]{background:var(--mint)}
+#storyLinks{gap:6px;justify-content:flex-start;margin:12px 0}
+#storyLinks button{font-size:15px}
+#storyLinks #saveChart{margin-left:auto}
+#mProof p{overflow-wrap:anywhere}
+#mLimitations{margin:12px 0}
+@media(max-width:940px){
+  #yearGame{display:flex;flex-direction:column-reverse;align-items:center}
+  #yearGame>*{width:min(100%,590px)}
+  #results{grid-template-columns:1fr}
+  #results>div{padding:16px}
+  .milestoneOptions{grid-template-columns:1fr 1fr 1fr}
+  .milestoneOptions label:nth-child(2){grid-column:span 2}
+  .milestoneOptions label:nth-child(4){grid-column:2/3}
+  #street{gap:12px;background:linear-gradient(#34305f,#513d70 50%,#754467)}
+}
+@media(max-width:760px){
+  .mast{padding:10px 0}
+  .mast p:first-child{margin:7px 0}
+  #modes{gap:2px 4px;margin-bottom:6px}
+  #modes a{font-size:14px}
+  #modes #copy{font-size:13px;padding:0;margin-left:auto}
+  #modes button{padding-inline:4px}
+  #questionCard{gap:7px;padding:15px 16px 7px}
+  #yearPrompt{font-size:clamp(21px,5.9vw,27px)}
+  #yearHint,#questionCard .links button{font-size:14px}
+  #yearChoices button{padding:6px 0}
+  #mChart{height:98px}
+  #mScrub{min-height:40px}
+  #results>div,#editionPanel{padding:12px}
+  .milestoneOptions{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 76px;gap:5px}
+  #regions{gap:5px}
+  #street #regions button{font-size:13px}
+  #regions strong{font-size:14px}
+  #street>.row:last-child span{max-width:63%}
+  #storyLinks button{flex:auto;padding:5px;font-size:14px}
+  #storyLinks #saveChart{margin-left:0}
+  #verdictBar{padding:8px;gap:5px}
+  #nextCard{flex:1 0 112px}
+}
+@media(max-width:380px){
+  #results>div,#editionPanel{padding:10px}
+  #street,#regions{gap:4px}
+  #regions strong{font-size:13px}
+  #lights{font-size:14px}
+  #key{font-size:12px;gap:6px}
+  #yearChoices{gap:5px}
+  #milestoneTitle{font-size:18px}
+  #gameScore,#gameRound{font-size:12px}
+  .playback button,#street button,#playCustom,#nextCard{padding:5px 8px;font-size:14px}
+  #mPlay{min-width:76px}
+  .milestoneOptions select{padding-inline:3px}
+  .milestoneOptions label{font-size:13px}
+}
+.teens{padding:12px 6px 0}
+@media(max-width:380px){
+ #modes button{font-size:12px;letter-spacing:-.03em}
+ #modes #copy{font-size:12px}
+ #modes{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){#yearChoices button{transition:none}}
+@media print{
+  #storyLinks,#verdictBar,#mPlay,#mFirst,#playCustom,#mScrub,#questionCard .links{display:none}
+  #milestone{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #milestoneView #results{break-inside:avoid}
+  #milestoneView #mSource{break-inside:avoid}
+}

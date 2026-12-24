@@ -13,6 +13,30 @@
       "sets":[[2010,35,34,28,39,38,40],[2014,28,59,39,38,40,32],[2021,28,59,39,62,40,32],[2023,28,59,39,62,40,63]]
     }
   },
+  "milestones": {
+    "rounds": 5,
+    "playInterval": 1450,
+    "provinces": {
+      "BC":"British Columbia", "AB":"Alberta", "SK":"Saskatchewan", "MB":"Manitoba",
+      "ON":"Ontario", "QC":"Quebec", "NB":"New Brunswick", "NS":"Nova Scotia",
+      "PE":"Prince Edward Island", "NL":"Newfoundland and Labrador"
+    },
+    "cards":[
+      [1997,24,"above",50],
+      [1997,23,"above",50],
+      [1997,17,"above",50],
+      [1997,43,"above",50],
+      [1997,20,"below",80],
+      [1997,44,"above",50],
+      [1997,28,"above",25],
+      [2010,28,"above",90],
+      [2010,39,"above",90],
+      [2010,59,"below",50],
+      [2010,40,"below",2],
+      [2010,32,"below",50],
+      [2010,33,"below",10]
+    ]
+  },
   "quiz": [
     [1997,17,22,"About one in four households had at least two VCRs."],
     [2002,24,43,"Dial-up and broadband both counted as using the internet from home."],

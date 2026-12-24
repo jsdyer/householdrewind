@@ -7,6 +7,7 @@
 <meta name="description" content="{{DESCRIPTION}}">
 <title>Explore household technology in Canada, 1997–2023 · CoolCode</title>
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./milestones.css">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="preload" as="font" href="./body.woff2" type="font/woff2" crossorigin>
 <script type="module" src="./app.mjs"></script>
@@ -16,15 +17,87 @@
 <a class="skip" href="#main">Skip to the controls</a>
 <header>
 <nav class="row"><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#sources">Sources &amp; survey notes ↓</a></nav>
-<div class="mast"><h1>{{TITLE}}</h1><div><p>What did Canadian households have at home? Slide through the years from 1997 to 2023.</p>{{COMMITMENTS}}</div></div>
+<div class="mast"><h1>{{TITLE}}</h1><div><p>Guess the year. Light up the provinces.</p>{{COMMITMENTS}}</div></div>
 </header>
 <main id="main">
 <nav id="modes" aria-label="Views" hidden>
-<button data-mode="room">Living room</button><button data-mode="year">Explorer</button><button data-mode="quiz">Quiz</button>
-<a href="./tapes-vs-games/">Tapes vs. games ↗</a><button id="copy">Copy link</button></nav>
+<button data-mode="milestone">Milestones</button><button data-mode="room">Room</button><button data-mode="year">Explorer</button><button data-mode="quiz">Quiz</button>
+<button id="copy">Copy link</button></nav>
 <p id="loading" role="status">Loading survey records…</p>
 <noscript>Enable JavaScript to move through the years, take the quiz and download selections. Use the official tables below to explore the data directly.</noscript>
 <p id="share" role="status"></p>
+<section id="milestone" hidden aria-label="Household milestones">
+  <div id="yearGame" hidden>
+    <div id="gameRoom" aria-hidden="true"></div>
+    <div class="paper" id="questionCard">
+      <div class="row"><span class="kicker" id="gameRound"></span><span id="gameScore"></span></div>
+      <h2 id="yearPrompt" tabindex="-1"></h2>
+      <p id="yearHint"></p>
+      <div id="yearChoices"></div>
+      <div class="row links">
+        <button id="bypass">Just explore</button>
+        <button id="sendGame">Copy challenge</button>
+      </div>
+    </div>
+  </div>
+  <div id="milestoneView" hidden>
+    <div id="verdictBar" class="row" hidden>
+      <span id="gameResult" tabindex="-1" role="status"></span>
+      <button id="nextCard"></button>
+    </div>
+    <div id="results">
+      <div id="mStats">
+        <p id="mSubject" class="kicker"></p>
+        <div id="mFinding"></div>
+        <div class="row" id="mGlance">
+          <strong id="mYear"></strong><strong id="mValue"></strong>
+        </div>
+        <div id="mChart" role="group" aria-label="Select a survey year"></div>
+        <div id="mTicks" class="row"></div>
+        <div class="playback">
+          <button id="mPlay">▶ Play</button>
+          <input aria-label="Survey year" type="range" id="mScrub" min="0" step="1">
+          <button id="mFirst">Jump to first</button>
+        </div>
+        <p class="minor">Households · 0–100% · One bar per survey year. The dashed line marks your target. A dash means no estimate.</p>
+      </div>
+      <div id="street">
+        <div class="row"><h3 id="streetYear"></h3><span id="lights"></span></div>
+        <p id="lightLabel"></p>
+        <div id="regions" role="group" aria-label="Choose a province"></div>
+        <div id="key"><span>★ Meets target</span><span>○ Outside</span><span>— Missing</span></div>
+        <div class="row"><span>Pick a house to see its history.</span><button id="national">Canada</button></div>
+      </div>
+    </div>
+    <p class="base" id="streetNote"></p>
+    <div id="editionPanel">
+      <div class="row">
+        <h2 id="milestoneTitle">Change the comparison</h2>
+        <button id="playCustom">New game</button>
+      </div>
+      <div class="milestoneOptions">
+        <label>Survey<select id="mEdition"></select></label>
+        <label>Item<select id="mItem"></select></label>
+        <label>Area<select id="mArea"></select></label>
+        <label>First survey<select id="mDirection"><option value="above">Above</option><option value="below">Below</option></select></label>
+        <label>Share %<input id="mLimit" type="number" step="0.1" min="0" max="100" inputmode="decimal"></label>
+      </div>
+      <p id="mWarning" role="alert"></p>
+    </div>
+    <div class="row" id="storyLinks">
+      <button id="visitRoom">See the room</button>
+      <button id="compareSeries">Compare in Explorer</button>
+      <button id="shareCard">Copy challenge</button>
+      <button id="saveChart">Copy chart</button>
+    </div>
+    <div class="base" id="mSource">
+      <strong id="mRef"></strong>
+      <div id="mProof"></div>
+      <p id="mLimitations"></p>
+      <div class="row"><a id="mTable">Open Statistics Canada table</a><a id="mCSV">Download original CSV (ZIP)</a></div>
+    </div>
+  </div>
+</section>
 <section id="room" hidden aria-label="Living room">
 <div class="stage">
 <div class="scene">
@@ -142,6 +215,7 @@
 </div>
 <div id="quizSource" class="base"></div>
 </section>
+<nav class="teens"><a href="./tapes-vs-games/">Try another game · Tapes vs. games in the 1990s ↗</a></nav>
 <!-- common-use-links -->
 <details id="sources"><summary>Sources, definitions &amp; survey changes</summary>
 <p>Statistics Canada’s Survey of Household Spending estimates the share and number of households reporting different items. One household can belong to several categories. The figures describe households, so they do not count devices or people. The room illustration imagines the period. It does not depict an actual surveyed home.</p>
@@ -152,6 +226,9 @@
 <h3>2010–2023 · Dwellings &amp; household equipment</h3>
 <p><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110022801">Table 11-10-0228-01</a> · <a href="https://www150.statcan.gc.ca/n1/tbl/csv/11100228-eng.zip">Official ZIP</a> · <a href="./11100228.json">Saved data</a> · Released September 18, 2026.</p>
 <p>The 2010 survey redesign limits comparisons across the two editions. This table covers the ten provinces and two regional groupings. Starting in 2012 a household with multiple internet connections can appear in several categories. Survey weights changed in 2017 and 2023. The survey runs every two years from 2017. The chart gives each survey year equal space.</p>
+<h3>How the milestones work</h3>
+<p>The game finds the earliest published estimate strictly above or below the target within one survey table. Equality doesn’t count. The first observed year may be later than the actual change, especially if a survey was skipped. House lights reflect the selected year only. Survey estimates can move back across the target. Differences can reflect sampling variation or changes in coverage.</p>
+<p>The street shows all ten provinces, one house per province, in a fixed order. The count gives each province equal weight. Canada uses the published national estimate. Missing and unreliable values stay blank and are excluded from the count of available provinces.</p>
 <h3>Reading the estimates</h3>
 <p>The Explorer compares items in matching units, within one survey design. For example, a reported count of 150 in thousands represents about 150,000 households. Sample sizes are unscaled. Pre-tax income uses dollars of the period. The quiz scores the published percentages. Small gaps may reflect sampling variation.</p>
 <p><b>Unavailable (..)</b> means the publisher has no figure for this period. <b>Unreliable (F)</b> means the estimate fails publication criteria. <b>No row</b> means the CSV has no matching record. None of these means zero. A <b>t</b> marks a terminated series. CSV downloads preserve available source rows, raw values and flags. If Statistics Canada revises a download, match by vector and year.</p>
@@ -159,6 +236,6 @@
 </details>
 </main>
 <footer>
-<p>By Jeffrey Dyer · Checked December 23, 2026. Your selections and quiz answers stay in this tab. Copied links include the view and survey choices. The CoolCode counter receives the tool ID.</p>
+<p>By Jeffrey Dyer · Survey releases archived December 24, 2026. Your selections and quiz answers stay in this tab. Copied links include the view and survey choices. The CoolCode counter receives the tool ID.</p>
 <nav class="row"><a href="https://coolcode.ca/plateflip/">Play Plate Flip</a><a href="https://coolcode.ca/buried/">Buried in the Reports</a><a href="{{SOURCE_URL}}">Source code</a>{{ISSUE_LINK}}</nav>
 </footer></body></html>

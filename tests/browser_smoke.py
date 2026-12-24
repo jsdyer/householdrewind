@@ -1,4 +1,4 @@
-"""Exercise all three modes with the application deployed under its public slug."""
+"""Exercise all four modes with the application deployed under its public slug."""
 import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -15,6 +15,53 @@ def exercise(page):
     page.set_default_timeout(7000)
     def fits():
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    g('#yearChoices button').first.wait_for()
+    assert page.url.endswith('#milestone=1997&g=1&a=24&above=50&guess=1')
+    assert not g('#results').is_visible()
+    g('#yearChoices button').filter(has_text='2002').press('Enter')
+    assert '54.5%' in g('#mFinding').inner_text()
+    assert '9,874' in g('#mProof').inner_text() and '12,602' in g('#mProof').inner_text()
+    assert '3 of 10' in g('#lights').inner_text()
+    assert page.url.endswith('#milestone=2002&g=1&a=24&above=50')
+    assert g('#regions .lit').count()==3
+    fits()
+    g('#regions button').first.press('Enter')
+    assert '63.6%' in g('#mValue').inner_text()
+    g('#compareSeries').click()
+    assert 'British Columbia' in g('#evidence').inner_text() and 'Canada' in g('#evidence').inner_text()
+    g('[data-mode=milestone]').click()
+    for turn in range(4):
+        g('#nextCard').click()
+        g('#yearChoices button').first.click()
+        fits()
+    assert 'Final score' in g('#gameResult').inner_text()
+    g('#nextCard').click()
+    assert '0 points' in g('#gameScore').text_content()
+    g('#bypass').click()
+    g('#mPlay').click()
+    assert 'Pause' in g('#mPlay').inner_text()
+    g('#mScrub').press('End')
+    assert 'Play' in g('#mPlay').inner_text() and g('#mYear').inner_text()=='2009'
+    g('#mItem').select_option('23')
+    g('#mFirst').click()
+    assert g('#mYear').inner_text()=='2000'
+    g('#mLimit').fill('99.9')
+    assert g('#mFirst').is_disabled()
+    assert not g('#shareCard').is_visible()
+    g('#mEdition').select_option('11100228')
+    g('#mItem').select_option('59')
+    g('#mDirection').select_option('below')
+    g('#mLimit').fill('50')
+    assert g('#regions .empty').count()==10
+    g('#mFirst').click()
+    assert g('#mYear').inner_text()=='2021'
+    page.reload()
+    g('#mFinding').wait_for()
+    assert '47.4%' in g('#mFinding').inner_text()
+    g('#visitRoom').click()
+    assert g('#display').text_content()=='2021'
+    page.evaluate("location.hash='room=1997&g=1'")
+    page.wait_for_function("document.querySelector('#display').textContent==='1997'")
     g('#room').wait_for()
     assert '24.5%' in g('#bars').inner_text()
     assert 'v28469596' in g('#roomSource').text_content()

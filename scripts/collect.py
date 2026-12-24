@@ -67,7 +67,9 @@ def capture(paths):
         if paths:
             blob = Path(paths[idx]).read_bytes()
         else:
-            with urllib.request.urlopen(spec['url'],timeout=90) as response:
+            request = urllib.request.Request(spec['url'], headers={
+                'User-Agent': 'CoolCode Household Rewind (https://coolcode.ca/householdrewind/)'})
+            with urllib.request.urlopen(request,timeout=90) as response:
                 blob = response.read(15_000_000)
         result = archive(code,blob)
         print(code,len(result['geo']),len(result['items']),len(result['series']),result['rows'])

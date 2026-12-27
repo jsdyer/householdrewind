@@ -1,0 +1,203 @@
+{
+  "groups": {
+    "HH": "Broadband · high use",
+    "HL": "Broadband · low use",
+    "LH": "Dial-up · high use",
+    "LL": "Dial-up · low use",
+    "all": "All types"
+  },
+  "years": [
+    "2001",
+    "2002",
+    "2003"
+  ],
+  "pairs": [
+    {
+      "label": "Both high use",
+      "left": "LH",
+      "right": "HH"
+    },
+    {
+      "label": "Both low use",
+      "left": "LL",
+      "right": "HL"
+    },
+    {
+      "label": "Both dial-up",
+      "left": "LH",
+      "right": "LL"
+    },
+    {
+      "label": "Both broadband",
+      "left": "HH",
+      "right": "HL"
+    }
+  ],
+  "series": {
+    "buy": {
+      "table": 5,
+      "source": "https://www150.statcan.gc.ca/n1/pub/88f0006x/2008003/t030-eng.htm",
+      "label": "Made an online purchase",
+      "byYear": {
+        "2001": {
+          "HH": 37.4,
+          "HL": 24.9,
+          "LH": 31.8,
+          "LL": 19.7,
+          "all": 26.6
+        },
+        "2002": {
+          "HH": 42.3,
+          "HL": 30.1,
+          "LH": 32.9,
+          "LL": 22.2,
+          "all": 31.1
+        },
+        "2003": {
+          "HH": 45.8,
+          "HL": 32.6,
+          "LH": 37.6,
+          "LL": 23.7,
+          "all": 34.9
+        }
+      }
+    },
+    "neither": {
+      "table": 6,
+      "source": "https://www150.statcan.gc.ca/n1/pub/88f0006x/2008003/t031-eng.htm",
+      "label": "No online job search or education",
+      "byYear": {
+        "2001": {
+          "HH": 24.4,
+          "HL": 42.5,
+          "LH": 29.8,
+          "LL": 47.3,
+          "all": 38.6
+        },
+        "2002": {
+          "HH": 25.1,
+          "HL": 39.5,
+          "LH": 27.7,
+          "LL": 48.5,
+          "all": 37.3
+        },
+        "2003": {
+          "HH": 26.0,
+          "HL": 42.4,
+          "LH": 32.3,
+          "LL": 50.1,
+          "all": 38.4
+        }
+      }
+    },
+    "search": {
+      "table": 7,
+      "source": "https://www150.statcan.gc.ca/n1/pub/88f0006x/2008003/t032-eng.htm",
+      "label": "Searched for 4+ types of information",
+      "byYear": {
+        "2001": {
+          "HH": 67.8,
+          "HL": 54.9,
+          "LH": 62.3,
+          "LL": 47.2,
+          "all": 55.8
+        },
+        "2002": {
+          "HH": 70.4,
+          "HL": 59.0,
+          "LH": 64.9,
+          "LL": 48.3,
+          "all": 59.2
+        },
+        "2003": {
+          "HH": 74.0,
+          "HL": 59.8,
+          "LH": 63.8,
+          "LL": 47.4,
+          "all": 61.4
+        }
+      }
+    },
+    "leisure": {
+      "table": 8,
+      "source": "https://www150.statcan.gc.ca/n1/pub/88f0006x/2008003/t033-eng.htm",
+      "label": "Online leisure or entertainment",
+      "byYear": {
+        "2001": {
+          "HH": 93.9,
+          "HL": 83.9,
+          "LH": 86.3,
+          "LL": 67.7,
+          "all": 80.2
+        },
+        "2002": {
+          "HH": 92.5,
+          "HL": 84.1,
+          "LH": 84.2,
+          "LL": 63.8,
+          "all": 79.6
+        },
+        "2003": {
+          "HH": 90.9,
+          "HL": 81.2,
+          "LH": 79.8,
+          "LL": 59.3,
+          "all": 78.5
+        }
+      }
+    },
+    "email": {
+      "table": 10,
+      "source": "https://www150.statcan.gc.ca/n1/pub/88f0006x/2008003/t035-eng.htm",
+      "label": "Email",
+      "byYear": {
+        "2001": {
+          "HH": 98.4,
+          "HL": 95.0,
+          "LH": 96.9,
+          "LL": 93.5,
+          "all": 95.4
+        },
+        "2002": {
+          "HH": 98.6,
+          "HL": 95.6,
+          "LH": 98.0,
+          "LL": 93.4,
+          "all": 95.9
+        },
+        "2003": {
+          "HH": 98.6,
+          "HL": 96.0,
+          "LH": 97.6,
+          "LL": 94.3,
+          "all": 96.5
+        }
+      }
+    }
+  },
+  "mix": {
+    "table": 3,
+    "source": "https://www150.statcan.gc.ca/n1/pub/88f0006x/2008003/t028-eng.htm",
+    "label": "Share of online households",
+    "byYear": {
+      "2001": {
+        "HH": 22.9,
+        "HL": 25.9,
+        "LH": 12.5,
+        "LL": 38.7
+      },
+      "2002": {
+        "HH": 27.5,
+        "HL": 28.2,
+        "LH": 10.8,
+        "LL": 33.6
+      },
+      "2003": {
+        "HH": 32.0,
+        "HL": 33.7,
+        "LH": 8.1,
+        "LL": 26.2
+      }
+    }
+  }
+}

@@ -139,3 +139,11 @@
   #milestoneView #results{break-inside:avoid}
   #milestoneView #mSource{break-inside:avoid}
 }
+
+#accessStory{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem;padding:1rem 1.2rem;border-left:6px solid var(--mint);border-radius:12px;background:#2b284c;margin:1rem 0}
+#accessStory h3{color:var(--lemon);margin:0 0 .45rem}
+#accessStory p{font-size:.94rem}
+#accessStory a{font-weight:700}
+#accessNote:empty{display:none}
+#compareAccess{display:inline-block;padding:.65rem .9rem;background:var(--mint);color:var(--ink);border-radius:8px}
+@media print{#accessStory,#accessStory h3,#accessStory a{color:black;background:white}}

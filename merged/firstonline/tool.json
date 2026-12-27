@@ -1,0 +1,32 @@
+{
+  "id": "firstonline",
+  "title": "First Online",
+  "description": "Fax or cellphone? Guess which Canadians used more in 2003 on a retro map. Compare Internet habits by age, region and connection speed.",
+  "category": "explorers",
+  "tags": [
+    "Internet history",
+    "Canada",
+    "Statistics Canada",
+    "email",
+    "online games",
+    "CD-ROM",
+    "chat rooms",
+    "home Internet",
+    "dial-up",
+    "broadband",
+    "fax",
+    "cellphones",
+    "device game",
+    "2003",
+    "technology history"
+  ],
+  "icon": "mail",
+  "url": "/firstonline/",
+  "source": "https://github.com/jsdyer/firstonline",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "reference",
+    "detail": "Statistics Canada survey tables on Internet use, computers, home access and connection speed from 2000 to 2003."
+  }
+}

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-CA" data-theme="lagoon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}">
+<title>Compare Canadian Internet Use, 2000–2003 · CoolCode</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./desktop.css">
+<link rel="icon" href="./icon.svg">
+<script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#main">Skip to First Online</a>
+<main id="main">
+<div class="hero"><span class="logo" aria-hidden="true"></span><div>
+<h1>Canada <i>online in <span id="heroYear">2003</span></i></h1>
+<p>Play the device game, compare online habits or <a href="#view=connection&amp;activity=buy&amp;left=LH&amp;right=HL&amp;year=2003">try dial-up vs broadband</a>.</p>
+{{COMMITMENTS}}
+<div class="old-web-links" role="navigation" aria-label="Internet history" style="display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.6rem 0 .85rem;font-size:.9rem;font-weight:700;line-height:1.5">
+  <a href="../">← Household Rewind</a>
+  <a href="https://coolcode.ca/topics/what-happened-to-old-websites/">Old Web Explorer</a>
+  <a href="https://coolcode.ca/topics/what-happened-to-old-websites/#evening=2002">Spend an evening in 2002 <span aria-hidden="true">→</span></a>
+</div>
+</div></div>
+<noscript>Turn on JavaScript to compare estimates. The original Statistics Canada tables are linked below.</noscript>
+<p id="loading" role="status">Loading survey tables…</p>
+<div id="tool" hidden>
+<nav class="modes" aria-label="First Online">
+  <button id="open-map" aria-pressed="true">Device game</button>
+  <button id="open-tables" aria-pressed="false">Survey explorer</button>
+</nav>
+<section id="desktop" aria-labelledby="device-prompt" hidden>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="pic-fax" viewBox="0 0 88 64">
+  <path fill="#102645" d="M13 4h52v18h10v5h5v9h4v22H6V25h7z"/>
+  <path fill="#faffff" d="M17 8h44v25H17z"/>
+  <path fill="#80a1ad" d="M30 13h24v3H30zm0 6h18v3H30z"/>
+  <path fill="#a1b9cf" d="M10 29h66v10h4v15H10z"/>
+  <path fill="#f7faf4" d="M27 26h45v5h4v6h4v7H27z"/>
+  <path fill="#122340" d="M34 30h17v10H34zm-4 18h42v6H30zM14 8h10v3h3v10h-3v9h3v10h-3v3H12v-3H9V30h3v-9H9V11h5z"/>
+  <path fill="#39577b" d="M13 12h9v6h-9zm0 21h9v5h-9z"/>
+  <path fill="#67e5ad" d="M36 32h13v6H36z"/>
+  <path fill="#263d63" d="M54 30h4v4h-4zm6 0h4v4h-4zm6 0h4v4h-4zM54 36h4v4h-4zm6 0h4v4h-4z"/>
+  <path fill="#ee4d42" d="M66 36h5v4h-5z"/>
+  <path fill="white" d="M35 51h32v11H30v-5h5z"/>
+  <path fill="#73889e" d="M39 54h20v3H39z"/>
+</symbol>
+<symbol id="pic-mobile" viewBox="0 0 88 64">
+  <path fill="#102645" d="M29 1h6v8h24v4h4v45h-4v4H29v-4h-4V13h4z"/>
+  <path fill="#516d98" d="M29 13h30v43H29z"/>
+  <path fill="#1c3252" d="M32 17h24v19H32zM38 12h12v2H38z"/>
+  <path fill="#b3e984" d="M34 19h20v14H34z"/>
+  <path fill="#335938" d="M36 27h2v3h-2zm3-3h2v6h-2zm3-3h2v9h-2zm6 1h4v3h-4z"/>
+  <path fill="#d6e5f1" d="M32 43h6v3h-6zm9 0h6v3h-6zm9 0h6v3h-6zM32 48h6v3h-6zm9 0h6v3h-6zm9 0h6v3h-6zM32 53h6v3h-6zm9 0h6v3h-6zm9 0h6v3h-6z"/>
+  <path fill="#6af699" d="M32 37h8v3h-8z"/><path fill="#ff7854" d="M48 37h8v3h-8z"/>
+  <path fill="#8f3c21" d="M17 4h4v5h-4v6h-4V9h4zM9 1h4v5H9v11H5V6h4z"/>
+</symbol>
+<symbol id="pic-calculator" viewBox="0 0 88 64">
+  <path fill="#1a2b45" d="M21 3h46v58H21z"/><path fill="#667597" d="M25 7h38v50H25z"/>
+  <path fill="#c8f68c" d="M29 11h30v12H29z"/><path fill="#244125" d="M48 14h3v6h-3zm5 0h3v6h-3z"/>
+  <path stroke="#fff" stroke-dasharray="7 4" stroke-width="6" d="M29 31h30M29 41h18M29 51h18"/><path fill="#ff955f" d="M51 38h8v16h-8z"/>
+</symbol>
+<symbol id="pic-keys" viewBox="0 0 88 64">
+  <path fill="#172c47" d="M16 6h56v4h7v17H59v-8H29v8H9V10h7zM25 28h38v9h6v10h5v12H14V47h5V37h6z"/>
+  <path fill="#dd493e" d="M19 10h50v4h6v9H63v-8H25v8H13v-9h6zm10 22h30v8h6v10h5v5H18v-5h5V40h6z"/>
+  <path stroke="#fff" stroke-dasharray="6 4" stroke-width="4" d="M31 37h26M31 44h26M31 51h26"/>
+</symbol>
+<symbol id="pic-atm" viewBox="0 0 88 64">
+  <path fill="#142640" d="M15 3h58v58H15z"/><path fill="#8fa6ba" d="M19 7h50v48H19z"/>
+  <path fill="#13415c" d="M24 12h40v24H24zm3 29h34v6H27z"/><path fill="#7ae0dc" d="M28 16h32v16H28z"/>
+  <path fill="#258580" d="M32 19h21v3H32zm0 5h13v3H32z"/><path fill="#90d94c" d="M32 44h24v13H32z"/>
+  <path fill="#347530" d="M40 47h8v7h-8z"/>
+</symbol>
+</defs></svg>
+<div class="pcbar"><span>{{TITLE}} &nbsp; / &nbsp; Canada 2003</span><b id="device-score"></b></div>
+<div class="workspace">
+<div id="match">
+  <h2 id="device-prompt" tabindex="-1"></h2>
+  <p class="population">Typical month in 2003 · People aged 16–65</p>
+  <div id="hardware" role="group" aria-labelledby="device-prompt"></div>
+  <div id="device-feedback" role="status"></div>
+  <div class="game-controls">
+    <button id="advance-map">Next place →</button>
+    <button id="reveal-map">Reveal Canada</button>
+    <button id="new-map">Start over</button>
+  </div>
+</div>
+<div id="mapper">
+  <div class="maphead"><label for="device-pair">Matchup</label><select id="device-pair"></select></div>
+  <div class="sky">
+    <div id="tiles" role="group" aria-label="Choose a province or territory"></div>
+    <p id="tile-key"></p>
+  </div>
+  <div class="tray">
+    <button id="match-data">Compare with Canada ↓</button>
+    <button id="match-copy">Copy link</button>
+  </div>
+  <a id="tile-home" hidden></a>
+  <p id="map-status" role="status"></p>
+  <input id="manual-map" readonly aria-label="Copy this game link" hidden>
+</div>
+</div>
+<p class="mapfoot"><a id="device-source">Statistics Canada · Table 6 ↗</a> · Survey estimates can differ by chance. A person could use both.</p>
+</section>
+<section class="desk" aria-label="Compare two groups">
+<div class="controls panel">
+<div class="eyebrow">01 / Compare two groups</div>
+<label>Survey topic<select id="view"></select></label>
+<div id="calendar" hidden><span>Survey year</span><div class="btns" id="yearButtons" role="group" aria-label="Survey year"></div></div>
+<label>Measure<select id="activity"></select></label>
+<div class="pair"><label><span class="a">A</span> First group<select id="left"></select></label>
+<label><span class="b">B</span> Second group<select id="right"></select></label></div>
+<div class="btns"><button id="swap">⇄ Swap</button><button id="copy">Copy link</button><button id="csv">CSV ↓</button></div>
+<div id="notice" role="status"></div><input hidden readonly id="manual" aria-label="Comparison link">
+</div>
+<div id="comparison" class="panel" tabindex="-1">
+<div class="topline"><span class="lights" aria-hidden="true">● ● ●</span><span id="surveyDate">Survey results / 2003</span></div>
+<div class="screen" aria-live="polite" aria-atomic="true">
+<h2 id="title"></h2>
+<p id="base"></p>
+<div class="matrix">
+<div class="a"><div class="location" id="placeA"></div><strong id="valueA"></strong><div class="pixels" id="pixelsA" aria-hidden="true"></div></div>
+<div class="b"><div class="location" id="placeB"></div><strong id="valueB"></strong><div class="pixels" id="pixelsB" aria-hidden="true"></div></div>
+</div>
+<div id="difference"></div>
+<div class="mini">One full block = 1 percentage point · <a id="source">Source</a></div>
+<p id="intensity" hidden>High use means going online at least 7 times a week for a total of over 39 hours a month per household. Other online households count as low use.</p>
+<p id="warn" hidden></p>
+</div>
+</div>
+</section>
+<nav id="presets" aria-label="Examples"><b>Try</b></nav>
+<section class="panel" id="connectionTrend" hidden aria-labelledby="trendTitle">
+<div>
+<div class="eyebrow">Households / Canada · 2001–03</div>
+<h2 id="trendTitle"></h2>
+<p>Pick a year to compare the two groups above. Bars run from 0 to 100% of each group. The gap is in percentage points (pp).</p>
+<div id="trendLegend"></div>
+<div id="trendYears"></div>
+<a id="trendLink">Activity table ↗</a>
+</div>
+<div>
+<div class="eyebrow">Connection mix / Canada · 2001–03</div>
+<h2>Who was online?</h2>
+<p>Share of Canadian households using the Internet at home in a typical month that fell into each group. Totals may differ from 100% due to rounding.</p>
+<table id="mix" aria-label="Share of online households by connection speed and intensity"></table>
+<a id="mixLink">Household mix · Table 3 ↗</a>
+</div>
+<div class="matches">
+<h3>What if you held one thing constant?</h3>
+<p>Keep the selected activity and year. Try two groups with the same level of use or the same connection speed.</p>
+<div id="matches" class="btns"></div>
+</div>
+</section>
+<div class="charts">
+<section class="panel">
+<div class="eyebrow">02 / One measure, all groups</div>
+<h2 id="rankTitle"></h2><p class="scope"></p>
+<div class="btns"><label>Sort by<select id="sort"><option value="original">Table order</option><option value="high">Highest first</option><option value="low">Lowest first</option></select></label>
+<label>Pick a bar to set<select id="side"><option value="left">Group A</option><option value="right">Group B</option></select></label></div>
+<div id="rank"></div>
+</section>
+<section class="panel">
+<div class="eyebrow">03 / Two groups, all measures</div>
+<h2>Where is the gap widest?</h2><p class="scope"></p>
+<p>Pick a measure to display it above. Pairs are ordered by the size of their gap.</p>
+<div id="legend"></div><div id="pairs"></div>
+</section>
+</div>
+<p class="note" id="caveat"></p>
+<section class="panel quiz">
+<div class="eyebrow">04 / The 2003 quiz</div>
+<div class="quizhead"><h2>Which was more common?</h2><b id="score"></b></div>
+<p id="prompt"></p>
+<div id="answers"></div>
+<div id="feedback" aria-live="polite"></div>
+<div class="btns" id="after" hidden>
+<button id="next">Next question →</button>
+<a id="check">See the table ↗</a>
+</div>
+</section>
+<section class="panel home">
+<div class="eyebrow">05 / A different survey base</div>
+<h2 id="access-title" tabindex="-1">Who had access at home?</h2>
+<p>Share of people with access at home. The 2000 survey covered ages 15 and up. The 2003 survey covered ages 16 and up and included laptops brought home from work. Canada excludes the territories here.</p>
+<div class="btns"><label>Technology<select id="access"><option value="internet">Internet</option><option value="computer">Computer</option></select></label>
+<label>Highlight a region<select id="region"></select></label></div>
+<div id="history" role="status"></div>
+<div id="household-figures" hidden>
+  <strong>Household Rewind · A separate household survey</strong>
+  <p>These percentages count households. The chart counts people.</p>
+  <nav id="householdLinks" aria-label="Open household charts"></nav>
+</div>
+<div class="years"><b class="b">2000</b> <b class="a">2003</b> <span>Gap in percentage points</span></div>
+<div id="homes"></div>
+<p>Territories have no published 2000 value in this table. Changes use the rounded percentages shown here. The two years cover different age ranges and surveys.</p>
+<a id="homeLink">Statistics Canada · Table 1 ↗</a>
+</section>
+</div>
+<section class="sources">
+<h2>Behind the numbers</h2>
+<p>Adapted from Statistics Canada, <a href="https://www150.statcan.gc.ca/n1/pub/56f0004m/2005012/ch2-eng.htm">Literacy and Digital Technologies</a> (December 2005), Connectedness Series, catalogue 56F0004MIE, no. 012, tables 1–10, pp. 7–12 and 19–22. The study draws on the 2003 Adult Literacy and Life Skills Survey and the 2000 General Social Survey. These are historical estimates. A difference may reflect sampling variation.</p>
+<p>The 2003 individual activity questions asked about a typical month. Respondents could report several activities. Computer users and Internet users are different groups. The age comparisons cover Canada. The international tables compare the six participating places. Shopping includes browsing without a purchase.</p>
+<p>* Statistics Canada flags a less reliable estimate due to sample size. In <a href="https://www150.statcan.gc.ca/n1/pub/56f0004m/56f0004m2005012-eng.pdf#page=11">Table 3 of the PDF</a>, the PEI coding estimate is 8.0% with footnote 1. The HTML runs these together as 8.01.</p>
+<p>Dial-up vs broadband uses a separate Household Internet Use Survey. Adapted from Statistics Canada, <a href="https://www150.statcan.gc.ca/n1/pub/88f0006x/2008003/part-partie1-eng.htm">Understanding Internet Usage Among Broadband Households</a> (December 2008), catalogue 88F0006X, no. 3, tables 3, 5–8 and 10, pp. 10–18. For 2001–03 the authors classified connections by reported speed, cost and plan, omitting those they could not classify. Dial-up and broadband correspond to the study’s low and high speeds. The results describe households and cannot show that speed caused a change.</p>
+<p>Labels are shortened. The CSV includes all groups and measures in the selected survey table. The connection CSV includes all three years and the separate household mix. Reviewed December 24, 2026. Independent adaptation without Statistics Canada endorsement.</p>
+<p>Comparisons and downloads run in this tab. A shared URL contains only the selected comparison, its survey year and any home access choices, or the selected devices, region and reveal mode. Game scores stay in this tab. CoolCode counts aggregate visits. Source links open the provider’s site.</p>
+<p><b>Keep exploring</b> · <a href="https://coolcode.ca/sharewareshelf/">Estimate a dial-up download</a> · <a href="https://coolcode.ca/mailhistory/">Compare early inboxes</a> · <a href="https://coolcode.ca/streaminghistory/">Track Canadian music launches</a> · <a href="https://coolcode.ca/internetgraveyard/">Find a retired chat service</a></p>
+</section>
+<!-- common-use-links -->
+</main>
+<footer><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source and data ↗</a> {{ISSUE_LINK}}</footer>
+</body></html>

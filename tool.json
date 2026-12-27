@@ -1,7 +1,7 @@
 {
   "id": "householdrewind",
   "title": "Household Rewind",
-  "description": "Guess when most Canadian households went online. Watch ten provinces light up by year and explore the technology in a retro living room.",
+  "description": "Guess when most Canadian households went online. Light up ten provinces, explore a retro living room or play the 2003 fax and cellphone game.",
   "category": "explorers",
   "tags": [
     "Statistics Canada",
@@ -21,7 +21,14 @@
     "DVD player",
     "technology milestones",
     "Canadian provinces",
-    "guess the year"
+    "guess the year",
+    "First Online",
+    "fax",
+    "cellphones",
+    "dial-up",
+    "broadband",
+    "Internet history",
+    "2003"
   ],
   "icon": "cassette-tape",
   "url": "/householdrewind/",
@@ -30,6 +37,6 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Statistics Canada’s equipment surveys span 1997–2009 and 2010–2023. The separate international student survey covers 1990, 1994 and 1998."
+    "detail": "Statistics Canada’s household surveys span 1997–2009 and 2010–2023. First Online compares personal access and Internet habits in 2000–2003. The student survey covers 1990, 1994 and 1998."
   }
 }

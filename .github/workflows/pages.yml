@@ -48,6 +48,14 @@ jobs:
         run: python3 tests/browser_smoke.py
       - name: Check the interactive archive on phones and desktop
         run: python3 tests/check_expansion.py
+      - name: Test First Online and the home access tables
+        working-directory: merged/firstonline
+        run: |
+          node --test tests/*.test.mjs
+          python3 -m unittest discover -s tests -v
+          python3 tests/browser_smoke.py
+      - name: Check links between the individual and household surveys
+        run: python3 tests/compare_surveys.py
       - name: Save browser screenshots
         if: always()
         uses: actions/upload-artifact@v7

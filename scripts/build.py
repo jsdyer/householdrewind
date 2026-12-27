@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 from urllib.parse import urlsplit
 
@@ -128,6 +130,10 @@ def build(root=ROOT):
                           url=f'{tool["url"]}{entry["slug"]}/')
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
+        if root == ROOT and tool["id"] == "householdrewind":
+            child = root / "merged/firstonline"
+            subprocess.run([sys.executable, str(child / "scripts/build.py")], check=True)
+            shutil.copytree(child / "dist", stage / "firstonline")
         if is_coolcode(tool):
             finish_navigation(stage)
         (stage / ".nojekyll").touch()

@@ -1,0 +1,9 @@
+[
+ {"label":"Music on the coasts","view":"web","activity":"music","left":"NS","right":"BC"},
+ {"label":"Dial-up vs broadband","view":"connection","activity":"buy","left":"LH","right":"HL","year":"2003"},
+ {"label":"The age gap","view":"age","activity":"music","left":"16","right":"56"},
+ {"label":"CD-ROMs","view":"pc","activity":"disc","left":"AB","right":"QC"},
+ {"label":"Online banking","view":"global","activity":"banking","left":"CA","right":"NO"},
+ {"label":"Life with a fax","view":"devices","activity":"fax","left":"YT","right":"ON"},
+ {"label":"Writing code","view":"pcage","activity":"code","left":"16","right":"56"}
+]

@@ -5,8 +5,14 @@
 By Jeffrey Dyer
 
 <!-- coolcode:guide -->
-Guess when most Canadian households used the internet at home. In 2002 just three provinces were above 50%, yet the national estimate reached 54.5%. Select a house to see that province’s history, then try home computers or DVD players. Room opens the illustrated living room. Quiz and Tapes vs. games have more questions.
+Guess when most Canadian households used the internet at home. In 2002 just three provinces were above 50%, yet the national estimate reached 54.5%. Select a house to see its history. First Online compares people with access and households using the Internet at home. Try fax versus cellphone in the 2003 device game.
 <!-- /coolcode:guide -->
+
+## First Online
+
+[Try the 2003 device game](https://coolcode.ca/householdrewind/firstonline/) or [compare Nova Scotia in 2003](https://coolcode.ca/householdrewind/#milestone=2003&g=4&a=24&above=50). The household table reports 52.4% of households using the Internet at home. [Table 1](https://www150.statcan.gc.ca/n1/pub/56f0004m/2005012/tbl/tbl1-eng.htm) reports 55.4% of people aged 16+ with home access. These percentages measure different things. People can share a household and a connection. The individual table covers ages 15+ in 2000 and 16+ in 2003 and excludes the territories from its national figures. The 2003 national household estimate includes them.
+
+The comparison uses the closer available year in Table 1, labelled 2000 or 2003. Selecting home computers in the earlier edition switches both series to computers. Other selections show the home Internet comparison. It appears for Canada, provinces and territories with matching estimates. City totals, missing observations and absent 2000 territorial values are never substituted. Follow a survey link to compare regions or return to the exact year and series in Household Rewind. See [the underlying data and import steps](merged/firstonline/README.md). The shared build derives the paired values from the two surveys and publishes the complete application under `firstonline/`. Its original ID, issue form and hash links are retained.
 
 ## Milestones
 
@@ -60,6 +66,8 @@ python3 -m pip install -r tests/browser-requirements.txt
 python3 -m playwright install chromium
 python3 tests/browser_smoke.py
 python3 tests/check_expansion.py
+(cd merged/firstonline && node --test tests/*.test.mjs && python3 -m unittest discover -s tests -v && python3 tests/browser_smoke.py)
+python3 tests/compare_surveys.py
 python3 -m http.server 8000 --directory dist
 ```
 

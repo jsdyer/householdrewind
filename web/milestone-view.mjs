@@ -1,6 +1,8 @@
 import {code,label,matchYear,span,keyGeo,topics,serialize} from './model.mjs';
 import {readMilestone,milestoneLink,passes,provinceRows,questionDeck,threshold,timeline} from './milestones.mjs';
 
+import {forHouseholds} from './firstonline/rewind.mjs';
+
 export function milestones(db,spec,ui) {
   const {$,el,button,options,link,copy,caveats,showSeries}=ui;
   const config=spec.milestones;
@@ -129,7 +131,21 @@ export function milestones(db,spec,ui) {
     input.value=rows.indexOf(focus);
     input.setAttribute('aria-valuetext',focus.y+' · '+focus.display);
   }
+  function compareAccess(){
+    const card=forHouseholds(table.geo[state.g],state.y,code(table)==='11100216' && state.a==='23');
+    $('accessStory').hidden=!card;
+    if(!card)return;
+    $('accessTitle').textContent=card.title;
+    $('homeBase').textContent=card.households;
+    $('personBase').textContent=card.people;
+    $('homeSource').href=card.source;
+    $('homeSource').textContent=card.reference;
+    $('personSource').href=card.table;
+    $('accessNote').textContent=card.note;
+    $('compareAccess').href=card.href;
+  }
   function street(){
+    compareAccess();
     const places=provinceRows(table,state,config.provinces);
     const available=places.filter(o=>o.n!==null);
     const count=available.filter(o=>passes(o,state)).length;

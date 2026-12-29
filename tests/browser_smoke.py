@@ -18,6 +18,14 @@ def exercise(page):
     g('#yearChoices button').first.wait_for()
     assert page.url.endswith('#milestone=1997&g=1&a=24&above=50&guess=1')
     assert not g('#results').is_visible()
+    # A shared chart can replace a live challenge without reloading the page.
+    challenge=page.url
+    page.evaluate("location.hash='#milestone=2002&g=11&a=24&above=50'")
+    g('#dropOffLink').wait_for()
+    assert 'British Columbia' in g('#dropOffLink').inner_text()
+    assert 'place=11' in g('#dropOffLink').get_attribute('href')
+    page.goto(challenge)
+    g('#yearChoices button').first.wait_for()
     g('#yearChoices button').filter(has_text='2002').press('Enter')
     assert '54.5%' in g('#mFinding').inner_text()
     assert '9,874' in g('#mProof').inner_text() and '12,602' in g('#mProof').inner_text()

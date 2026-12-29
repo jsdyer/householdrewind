@@ -20,6 +20,7 @@ export function milestones(db,spec,ui) {
     $('share').replaceChildren();
   }
   function reset(){
+    asking=false;
     deck=null;
     $('verdictBar').hidden=true;
   }

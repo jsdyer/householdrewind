@@ -144,8 +144,18 @@ export function milestones(db,spec,ui) {
     $('accessNote').textContent=card.note;
     $('compareAccess').href=card.href;
   }
+  // These edition-specific survey codes differ. Match the place by name only.
+  const depotAreas = new Map(['Canada','Newfoundland and Labrador','Prince Edward Island',
+    'Nova Scotia','New Brunswick','Quebec','Ontario','Manitoba','Saskatchewan','Alberta',
+    'British Columbia'].map((name,i)=>[name,String(i+1)]));
   function street(){
     compareAccess();
+    const area=table.geo[state.g], depotCode=depotAreas.get(area);
+    $('dropOff').hidden=!depotCode;
+    if(depotCode){
+      $('dropOffLink').href='/householdrewind/junkdrawer/#device=computers&action=depot&year=2023&place='+depotCode+'&vs=tv&view=compare';
+      $('dropOffLink').textContent='TVs vs computers · Compare 2023 drop-off rates in '+area+' →';
+    }
     const places=provinceRows(table,state,config.provinces);
     const available=places.filter(o=>o.n!==null);
     const count=available.filter(o=>passes(o,state)).length;

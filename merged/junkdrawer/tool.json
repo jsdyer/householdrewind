@@ -1,0 +1,33 @@
+{
+  "id": "junkdrawer",
+  "title": "Junk Drawer",
+  "description": "TVs or cellphones? Guess which had the higher drop-off rate, then compare how Canadians handled unwanted electronics by item, year and place.",
+  "category": "explorers",
+  "tags": [
+    "Canada",
+    "households",
+    "environment",
+    "e-waste",
+    "recycling",
+    "disposal",
+    "reuse",
+    "donation",
+    "cellphones",
+    "computers",
+    "electronics",
+    "Statistics Canada",
+    "game",
+    "drop-off",
+    "televisions",
+    "household survey"
+  ],
+  "icon": "package-search",
+  "url": "/junkdrawer/",
+  "source": "https://github.com/jsdyer/junkdrawer",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "snapshot",
+    "detail": "Statistics Canada’s Households and the Environment Survey covers unwanted electronics from 2011 to 2023."
+  }
+}

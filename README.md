@@ -6,6 +6,7 @@ By Jeffrey Dyer
 
 <!-- coolcode:guide -->
 Guess when most Canadian households used the internet at home. In 2002 just three provinces were above 50%, yet the national estimate reached 54.5%. Select a house to see its history. First Online compares people with access and households using the Internet at home. Try fax versus cellphone in the 2003 device game.
+Pick a province and follow **TVs vs computers** into Junk Drawer. The 2023 drop-off rates use households with unwanted equipment of that type. Choose **Unwanted gadgets** to play the guessing game.
 <!-- /coolcode:guide -->
 
 ## First Online
@@ -72,3 +73,14 @@ python3 -m http.server 8000 --directory dist
 ```
 
 5. Check the room, playback, quiz, comparison links and CSV on desktop and phone. Keep the shared navigation pass at the end of the build. Configure GitHub Pages to deploy through Actions. Commit reviewed files, excluding dist. Check both Git identities with `git log --format='%h %ae %ce' origin/main..HEAD` and publish with `git push origin main`. The workflow checks and publishes main. Verify the public page and follow the [CoolCode lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md) for guide, catalogue, registry, inventory, operations and deployment checks.
+
+## Junk Drawer section
+
+[Open Junk Drawer](https://coolcode.ca/householdrewind/junkdrawer/) · [Source, inputs and refresh instructions](merged/junkdrawer/README.md) · [Original revision](https://github.com/jsdyer/junkdrawer/tree/ddcb0acca0c083144bb205d0f353d671bfa3c09c)
+
+Maintain this section in `merged/junkdrawer/`. The host build runs its offline build before publishing both tools together. Existing URLs under `/junkdrawer/` redirect to the same relative paths in the section. Keep its original counter ID, saved settings and data filenames so Household Rewind can report the two sections separately and together. The archived repository holds earlier commits. This section has no scheduled collector.
+
+```sh
+(cd merged/junkdrawer && node --test tests/*.test.mjs && python3 -m unittest discover -s tests && python3 scripts/build.py && python3 tests/browser_smoke.py)
+python3 scripts/build.py
+```

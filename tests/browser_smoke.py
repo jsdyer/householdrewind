@@ -27,6 +27,8 @@ def exercise(page):
     fits()
     g('#regions button').first.press('Enter')
     assert '63.6%' in g('#mValue').inner_text()
+    assert 'British Columbia' in g('#dropOffLink').inner_text()
+    assert g('#dropOffLink').get_attribute('href')=='/householdrewind/junkdrawer/#device=computers&action=depot&year=2023&place=11&vs=tv&view=compare'
     g('#compareSeries').click()
     assert 'British Columbia' in g('#evidence').inner_text() and 'Canada' in g('#evidence').inner_text()
     g('[data-mode=milestone]').click()

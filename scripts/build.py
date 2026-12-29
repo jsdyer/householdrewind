@@ -137,6 +137,10 @@ def build(root=ROOT):
         if is_coolcode(tool):
             finish_navigation(stage)
         (stage / ".nojekyll").touch()
+        if root == ROOT and tool["id"] == "householdrewind":
+            section = root / "merged/junkdrawer"
+            subprocess.run([sys.executable, "scripts/build.py"], cwd=section, check=True)
+            shutil.copytree(section / "dist", stage / "junkdrawer")
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)
